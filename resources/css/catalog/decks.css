@@ -1,0 +1,76 @@
+@layer components {
+    .deck-grid {
+        display: grid;
+        gap: 2rem;
+        margin-top: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    }
+
+    [data-view='small'] .deck-grid {
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    }
+
+    [data-view='list'] .deck-grid {
+        gap: 0.75rem;
+        grid-template-columns: 1fr;
+    }
+
+    .deck-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    [data-view='list'] .deck-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    [data-view='list'] .deck-thumbnail {
+        flex: 0 0 8rem;
+    }
+
+    .deck-thumbnail {
+        overflow: hidden;
+        border: 1px solid rgb(127 127 127 / 0.25);
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+    }
+
+    .deck-card:hover .deck-thumbnail {
+        border-color: var(--color-kdg-violet);
+    }
+
+    .deck-card:has(.deck-link:focus-visible) .deck-thumbnail {
+        outline: 2px solid var(--color-kdg-violet);
+        outline-offset: 2px;
+    }
+
+    .deck-details {
+        min-width: 0;
+    }
+
+    /* The title link covers the whole card, so the card has a single link without nesting any. */
+    .deck-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    .deck-topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: #8a8a8a;
+    }
+
+    .deck-topics a {
+        position: relative;
+        z-index: 1;
+    }
+}

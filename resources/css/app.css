@@ -2,6 +2,10 @@
 @import './slides/slide.css';
 @import './slides/content.css';
 @import './slides/layouts.css';
+@import './catalog/shell.css';
+@import './catalog/decks.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

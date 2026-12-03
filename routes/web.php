@@ -1,9 +1,22 @@
 <?php
 
+use App\Http\Controllers\CoursesController;
 use App\Http\Controllers\DecksController;
+use App\Http\Controllers\TopicsController;
+use App\Models\Deck;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', [DecksController::class, 'index'])
+    ->name('home')
+    ->can('viewAny', Deck::class);
+
+Route::get('vakken/{course}', [CoursesController::class, 'show'])
+    ->name('courses.show')
+    ->can('view', 'course');
+
+Route::get('onderwerpen/{topic}', [TopicsController::class, 'show'])
+    ->name('topics.show')
+    ->can('view', 'topic');
 
 Route::get('decks/{deck}', [DecksController::class, 'show'])
     ->name('decks.show')

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /** @property Carbon|null $published_at */
@@ -42,6 +43,12 @@ class Deck extends Model
         return $this->hasMany(Image::class);
     }
 
+    /** @return HasOne<Slide, $this> */
+    public function coverSlide(): HasOne
+    {
+        return $this->hasOne(Slide::class)->ofMany('position', 'min');
+    }
+
     /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {
@@ -70,6 +77,27 @@ class Deck extends Model
     protected function published(Builder $query): void
     {
         $query->where('published_at', '<=', now());
+    }
+
+    /**
+     * Everything a deck card needs.
+     *
+     * @param  Builder<Deck>  $query
+     */
+    #[Scope]
+    protected function forCatalog(Builder $query): void
+    {
+        $query->published()
+            ->with(['course', 'topics', 'coverSlide.layout'])
+            ->withCount('slides')
+            ->orderBy('title');
+    }
+
+    /** @param Builder<Deck> $query */
+    #[Scope]
+    protected function taggedWith(Builder $query, Topic $topic): void
+    {
+        $query->whereRelation('topics', 'topics.id', $topic->id);
     }
 
     /** @return Attribute<string, never> */

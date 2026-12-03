@@ -1,0 +1,127 @@
+@layer components {
+    .catalog {
+        min-height: 100vh;
+    }
+
+    .catalog-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+    }
+
+    .catalog-menu-button,
+    .catalog-icon-button {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+    }
+
+    .catalog-sidebar {
+        display: none;
+        flex-direction: column;
+        padding: 1rem;
+        background: #fff;
+    }
+
+    .catalog-sidebar.is-open {
+        display: flex;
+    }
+
+    .catalog-nav-heading {
+        margin-bottom: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+
+    .catalog-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.5rem;
+        border-radius: 0.5rem;
+    }
+
+    .catalog-nav-link:hover,
+    .catalog-nav-link[aria-current='page'] {
+        background: var(--color-kdg-ice);
+    }
+
+    .catalog-dot {
+        display: inline-block;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 0.25rem;
+    }
+
+    .catalog-code,
+    .catalog-count {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: #8a8a8a;
+    }
+
+    .catalog-main {
+        min-width: 0;
+        padding: 1rem 1rem 4rem;
+    }
+
+    .catalog-view-switcher {
+        display: flex;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 0.6rem;
+        background: rgb(127 127 127 / 0.12);
+        font-size: 0.85rem;
+    }
+
+    .catalog-view-switcher button {
+        min-height: 2.25rem;
+        padding: 0 0.75rem;
+        border-radius: 0.4rem;
+        cursor: pointer;
+    }
+
+    .catalog-view-switcher button[aria-pressed='true'] {
+        background: #fff;
+        color: #000;
+    }
+
+    .dark .catalog-sidebar {
+        background: #141414;
+    }
+
+    .dark .catalog-nav-link:hover,
+    .dark .catalog-nav-link[aria-current='page'] {
+        background: #262626;
+    }
+
+    @media (width >= 64rem) {
+        .catalog {
+            display: grid;
+            grid-template-columns: 20rem 1fr;
+        }
+
+        .catalog-topbar {
+            display: none;
+        }
+
+        .catalog-sidebar {
+            position: sticky;
+            top: 0;
+            display: flex;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .catalog-main {
+            padding: 2.5rem 3rem 4rem;
+        }
+    }
+}
