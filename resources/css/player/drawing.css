@@ -1,0 +1,81 @@
+@layer components {
+    .player-stage {
+        position: relative;
+    }
+
+    .drawing-layer {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .player.is-drawing .drawing-layer {
+        pointer-events: auto;
+        touch-action: none;
+        cursor: crosshair;
+    }
+
+    .player.is-drawing .drawing-layer[data-cursor='move'] {
+        cursor: move;
+    }
+
+    .player.is-drawing .drawing-layer[data-cursor='text'] {
+        cursor: text;
+    }
+
+    .player.is-drawing .drawing-layer[data-cursor='laser'] {
+        cursor: none;
+    }
+
+    .drawing-text {
+        position: absolute;
+        min-width: 8rem;
+        padding: 0;
+        border: 0;
+        outline: 1px dashed #888;
+        background: transparent;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    .drawing-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        margin: 0.5rem auto 0;
+        padding: 0.35rem;
+        border: 1px solid #333;
+        border-radius: 0.75rem;
+        background: #1a1a1a;
+    }
+
+    .drawing-toolbar[hidden] {
+        display: none;
+    }
+
+    .drawing-toolbar .player-button[aria-pressed='true'],
+    .player-button[data-action='draw'][aria-pressed='true'] {
+        background: #3a3a3a;
+    }
+
+    .drawing-color {
+        width: 2rem;
+        height: 2rem;
+        border: 2px solid #1a1a1a;
+        border-radius: 50%;
+        outline: 1px solid #555;
+        cursor: pointer;
+    }
+
+    .drawing-color[aria-pressed='true'] {
+        outline: 3px solid #fff;
+    }
+
+    .drawing-divider {
+        width: 1px;
+        height: 1.75rem;
+        margin: 0 0.35rem;
+        background: #333;
+    }
+}

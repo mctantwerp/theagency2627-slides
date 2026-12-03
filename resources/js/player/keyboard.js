@@ -13,20 +13,29 @@ export function initKeyboard(state, actions) {
         G: actions.toggleOverview,
         f: actions.toggleFullscreen,
         F: actions.toggleFullscreen,
-        Escape: actions.closeOverview,
+        d: actions.toggleDrawing,
+        D: actions.toggleDrawing,
+        Escape: actions.escape,
     };
 
     document.addEventListener('keydown', (event) => {
+        if (event.target.closest('input, textarea, select')) {
+            return;
+        }
+
+        if ((event.metaKey || event.ctrlKey) && event.key === 'z') {
+            event.preventDefault();
+            actions.undo();
+
+            return;
+        }
+
         if (event.metaKey || event.ctrlKey || event.altKey) {
             return;
         }
 
         // Space and Enter belong to a focused control.
         if (event.key === ' ' && event.target.closest('a, button')) {
-            return;
-        }
-
-        if (event.target.closest('input, textarea, select')) {
             return;
         }
 

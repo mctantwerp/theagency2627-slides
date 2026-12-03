@@ -6,7 +6,9 @@ export function initPointer(stage, state) {
 
     stage.addEventListener('pointerdown', (event) => {
         swiped = false;
-        start = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
+        const isSwipe = event.pointerType === 'touch' && !event.target.closest('input, [data-drawing-layer]');
+
+        start = isSwipe ? { x: event.clientX, y: event.clientY } : null;
     });
 
     stage.addEventListener('pointerup', (event) => {
@@ -34,7 +36,7 @@ export function initPointer(stage, state) {
     });
 
     stage.addEventListener('click', (event) => {
-        if (swiped || event.target.closest('a, button')) {
+        if (swiped || event.target.closest('a, button, input, [data-drawing-layer]')) {
             return;
         }
 

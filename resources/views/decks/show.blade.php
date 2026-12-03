@@ -3,6 +3,7 @@
         class="player"
         data-player
         data-url="{{ route('decks.show', $deck) }}"
+        data-slug="{{ $deck->slug }}"
         data-number="{{ $number }}"
         data-total="{{ $deck->slides->count() }}"
         style="--accent: var(--color-kdg-{{ $deck->course->color }})"
@@ -23,7 +24,15 @@
             @empty
                 <p>Dit deck heeft nog geen slides.</p>
             @endforelse
+
+            @if($deck->slides->isNotEmpty())
+                <canvas class="drawing-layer" data-drawing-layer aria-hidden="true"></canvas>
+            @endif
         </div>
+
+        @if($deck->slides->isNotEmpty())
+            <x-player.drawing-toolbar />
+        @endif
 
         <nav class="player-toolbar" aria-label="Speler">
             <a href="{{ route('courses.show', $deck->course) }}" class="player-button">&larr; {{ $deck->course->name }}</a>
@@ -33,6 +42,7 @@
                     <button type="button" class="player-button" data-action="previous" aria-label="Vorige slide">&lsaquo;</button>
                     <span class="player-counter" data-counter aria-live="polite">{{ $number }} / {{ $deck->slides->count() }}</span>
                     <button type="button" class="player-button" data-action="next" aria-label="Volgende slide">&rsaquo;</button>
+                    <button type="button" class="player-button" data-action="draw" aria-pressed="false" aria-keyshortcuts="d">Tekenen</button>
                     <button type="button" class="player-button" data-action="overview" aria-keyshortcuts="g">Overzicht</button>
                     <button type="button" class="player-button" data-action="fullscreen" aria-keyshortcuts="f">Volledig scherm</button>
                 </div>

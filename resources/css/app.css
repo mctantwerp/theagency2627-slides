@@ -6,6 +6,7 @@
 @import './catalog/decks.css';
 @import './player/player.css';
 @import './player/overview.css';
+@import './player/drawing.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -54,3 +54,16 @@ it('copes with a deck without slides', function () {
 
     $this->get(route('decks.show', $deck))->assertOk()->assertSee('Dit deck heeft nog geen slides.');
 });
+
+it('offers drawing tools and a canvas', function () {
+    $this->get(route('decks.show', playerDeck()))
+        ->assertSee('data-drawing-layer', false)
+        ->assertSee('data-tool="laser"', false)
+        ->assertSee('data-drawing-action="export"', false);
+});
+
+it('has nothing to draw on without slides', function () {
+    $this->get(route('decks.show', Deck::factory()->published()->create()))
+        ->assertDontSee('data-drawing-layer', false)
+        ->assertDontSee('data-drawing-toolbar', false);
+});
