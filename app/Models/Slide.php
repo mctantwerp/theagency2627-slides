@@ -14,6 +14,9 @@ class Slide extends Model
     /** @use HasFactory<SlideFactory> */
     use HasFactory;
 
+    /** @var list<string> */
+    protected $touches = ['deck'];
+
     /** @return BelongsTo<Deck, $this> */
     public function deck(): BelongsTo
     {

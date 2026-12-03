@@ -69,6 +69,38 @@ class Deck extends Model
         return $this->published_at?->lte(now()) ?? false;
     }
 
+    public function publish(): void
+    {
+        $this->update(['published_at' => now()]);
+    }
+
+    public function unpublish(): void
+    {
+        $this->update(['published_at' => null]);
+    }
+
+    public function bumpPatch(): void
+    {
+        $this->update(['version_patch' => $this->version_patch + 1]);
+    }
+
+    public function bumpMinor(): void
+    {
+        $this->update([
+            'version_minor' => $this->version_minor + 1,
+            'version_patch' => 0,
+        ]);
+    }
+
+    public function bumpMajor(): void
+    {
+        $this->update([
+            'version_major' => $this->version_major + 1,
+            'version_minor' => 0,
+            'version_patch' => 0,
+        ]);
+    }
+
     private function formatVersion(): string
     {
         return "{$this->version_major}.{$this->version_minor}.{$this->version_patch}";
