@@ -51,7 +51,7 @@ class SlidesRelationManager extends RelationManager
                     ->label('Inhoud (Markdown)')
                     ->rows(10)
                     ->extraInputAttributes(['style' => 'font-family: monospace'])
-                    ->rules([fn (Get $get): ValidSlideBody => new ValidSlideBody((int) $get('layout_id'))])
+                    ->rules([fn (Get $get): ValidSlideBody => new ValidSlideBody((int) $get('layout_id'), $this->deck())])
                     ->live(onBlur: true),
                 Textarea::make('notes')
                     ->label('Notities voor de spreker')

@@ -2,6 +2,7 @@
 
 namespace App\Rules;
 
+use App\Models\Deck;
 use App\Models\Layout;
 use App\Support\Slides\SlideBodyValidator;
 use Closure;
@@ -14,6 +15,7 @@ class ValidSlideBody implements ValidationRule
 
     public function __construct(
         private readonly ?int $layoutId,
+        private readonly ?Deck $deck = null,
     ) {}
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
@@ -24,7 +26,7 @@ class ValidSlideBody implements ValidationRule
             return;
         }
 
-        foreach (app(SlideBodyValidator::class)->validate($layout->key, $value) as $error) {
+        foreach (app(SlideBodyValidator::class)->validate($layout->key, $value, $this->deck) as $error) {
             $fail($error);
         }
     }

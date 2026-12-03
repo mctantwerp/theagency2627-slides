@@ -82,8 +82,17 @@
     }
 
     .slide-body img {
+        width: auto;
+        height: auto;
         max-width: 100%;
         max-height: 30cqw;
+    }
+
+    .slide-missing {
+        display: inline-block;
+        padding: 1cqw 1.4cqw;
+        border: 0.15cqw dashed #c0392b;
+        color: #c0392b;
     }
 
     .slide-callout {

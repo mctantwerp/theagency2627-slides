@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Decks;
 use App\Filament\Resources\Decks\Pages\CreateDeck;
 use App\Filament\Resources\Decks\Pages\EditDeck;
 use App\Filament\Resources\Decks\Pages\ListDecks;
+use App\Filament\Resources\Decks\RelationManagers\ImagesRelationManager;
 use App\Filament\Resources\Decks\RelationManagers\SlidesRelationManager;
 use App\Filament\Resources\Decks\Schemas\DeckForm;
 use App\Filament\Resources\Decks\Tables\DecksTable;
@@ -41,6 +42,7 @@ class DeckResource extends Resource
     {
         return [
             SlidesRelationManager::class,
+            ImagesRelationManager::class,
         ];
     }
 

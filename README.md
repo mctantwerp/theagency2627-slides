@@ -17,6 +17,7 @@ Vul `ADMIN_EMAIL`, `ADMIN_PASSWORD` en `NODE_BINARY` (uitvoer van `which node`, 
 
 ```bash
 php artisan migrate --seed
+php artisan storage:link
 npm run build
 herd link theagency2627-slides --secure
 ```

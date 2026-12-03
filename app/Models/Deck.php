@@ -28,6 +28,20 @@ class Deck extends Model
         'version_patch' => 0,
     ];
 
+    protected static function booted(): void
+    {
+        // The database cascade skips model events, which remove the image files.
+        static::deleting(function (Deck $deck): void {
+            $deck->images->each->delete();
+        });
+    }
+
+    /** @return HasMany<Image, $this> */
+    public function images(): HasMany
+    {
+        return $this->hasMany(Image::class);
+    }
+
     /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {

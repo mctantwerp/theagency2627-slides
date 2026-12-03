@@ -2,6 +2,7 @@
 
 namespace App\Support\Slides;
 
+use App\Models\Deck;
 use App\Support\Slides\Markdown\EmbedUrl;
 use App\Support\Slides\Markdown\SlideBlock;
 use App\Support\Slides\Markdown\SlideBlocksExtension;
@@ -18,7 +19,7 @@ use League\CommonMark\Parser\MarkdownParser;
 class SlideBodyValidator
 {
     /** @return list<string> */
-    public function validate(string $layout, ?string $body): array
+    public function validate(string $layout, ?string $body, ?Deck $deck = null): array
     {
         $nodes = $this->nodes($body ?? '');
         $blocks = array_values(array_filter($nodes, fn (Node $node): bool => $node instanceof SlideBlock));
@@ -29,7 +30,46 @@ class SlideBodyValidator
             $errors = [...$errors, ...$this->blockErrors($layout, $block)];
         }
 
-        return array_values(array_unique([...$errors, ...$this->layoutErrors($layout, $nodes, $blocks)]));
+        return array_values(array_unique([
+            ...$errors,
+            ...$this->imageErrors($nodes, $deck),
+            ...$this->layoutErrors($layout, $nodes, $blocks),
+        ]));
+    }
+
+    /**
+     * @param  list<Node>  $nodes
+     * @return list<string>
+     */
+    private function imageErrors(array $nodes, ?Deck $deck): array
+    {
+        $errors = [];
+
+        foreach ($nodes as $node) {
+            if (! $node instanceof Image) {
+                continue;
+            }
+
+            if (! str_starts_with($node->getUrl(), 'media:')) {
+                if ($node->firstChild() === null) {
+                    $errors[] = 'Elke afbeelding heeft een alt-tekst nodig.';
+                }
+
+                continue;
+            }
+
+            if (! $deck) {
+                continue;
+            }
+
+            $name = rawurldecode(substr($node->getUrl(), 6));
+
+            if ($deck->images()->where('name', $name)->doesntExist()) {
+                $errors[] = "De afbeelding \"{$name}\" bestaat niet in dit deck.";
+            }
+        }
+
+        return $errors;
     }
 
     /** @return list<Node> */

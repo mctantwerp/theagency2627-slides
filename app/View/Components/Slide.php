@@ -23,7 +23,7 @@ class Slide extends Component
         return view('components.slide', [
             'layout' => $this->slide->layout->key,
             'title' => rtrim($this->slide->title, '.'),
-            'body' => app(SlideMarkdown::class)->toHtml($this->slide->body),
+            'body' => app(SlideMarkdown::class)->toHtml($this->slide->body, $this->deck),
         ]);
     }
 }
