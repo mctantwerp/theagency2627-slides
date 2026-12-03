@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use App\Models\Slide;
 use App\Support\Slides\SlideBodyValidator;
@@ -17,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Maak een deck zichtbaar voor studenten. Doe dit alleen als daar om gevraagd wordt.')]
 class PublishDeckTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request, SlideBodyValidator $validator): Response

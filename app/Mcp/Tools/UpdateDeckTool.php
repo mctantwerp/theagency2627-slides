@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use App\Models\Course;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -17,6 +18,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Wijzig titel, intro, label, vak of onderwerpen. Alleen wat je meegeeft verandert.')]
 class UpdateDeckTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request): Response

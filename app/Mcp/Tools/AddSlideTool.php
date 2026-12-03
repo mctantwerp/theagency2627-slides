@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use App\Support\Slides\SlideAttributes;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -16,6 +17,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Voeg een slide toe, achteraan of op een bepaald nummer.')]
 class AddSlideTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request, SlideAttributes $attributes): Response

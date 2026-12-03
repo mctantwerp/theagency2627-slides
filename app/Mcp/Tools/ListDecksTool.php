@@ -14,7 +14,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list-decks')]
-#[Description('Lijst van decks, ook ongepubliceerde. Optioneel gefilterd op vak of onderwerp.')]
+#[Description('Lijst van decks. Optioneel gefilterd op vak of onderwerp.')]
 #[IsReadOnly]
 class ListDecksTool extends Tool
 {
@@ -25,7 +25,8 @@ class ListDecksTool extends Tool
             'topic' => ['nullable', 'string'],
         ]);
 
-        $decks = Deck::with(['course', 'topics'])
+        $decks = Deck::visibleToMcp()
+            ->with(['course', 'topics'])
             ->withCount('slides')
             ->when($data['course'] ?? null, fn (Builder $query, string $slug) => $query->whereRelation('course', 'slug', $slug))
             ->when($data['topic'] ?? null, fn (Builder $query, string $slug) => $query->whereRelation('topics', 'slug', $slug))

@@ -3,6 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Mcp\Concerns\WorksWithDecks;
+use App\Mcp\McpViewer;
 use App\Models\Slide;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -15,7 +16,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 #[Name('get-deck')]
-#[Description('Een deck met alle slides, notities en afbeeldingen.')]
+#[Description('Een les met alle slides in Markdown en de afbeeldingen. Alleen de beheerder krijgt ook de notities.')]
 #[IsReadOnly]
 class GetDeckTool extends Tool
 {
@@ -24,6 +25,7 @@ class GetDeckTool extends Tool
     public function handle(Request $request): Response
     {
         $deck = $this->deck($request);
+        $canManage = McpViewer::canManage();
 
         return Response::json([
             ...$this->summary($deck),
@@ -32,12 +34,14 @@ class GetDeckTool extends Tool
                 'layout' => $slide->layout->key,
                 'title' => $slide->title,
                 'body' => $slide->body,
-                'notes' => $slide->notes,
+                'url' => route('decks.show', [$deck, $index + 1]),
+                ...($canManage ? ['notes' => $slide->notes] : []),
             ])->all(),
             'images' => $deck->images()->get()->map(fn (Media $image): array => [
                 'name' => $image->name,
                 'alt' => $image->getCustomProperty('alt'),
                 'markdown' => "![{$image->getCustomProperty('alt')}](media:{$image->name})",
+                'url' => $image->getUrl('web'),
             ])->all(),
         ]);
     }

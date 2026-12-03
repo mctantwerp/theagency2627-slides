@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use App\Models\Course;
 use App\Models\Deck;
@@ -18,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Maak een nieuw, ongepubliceerd deck zonder slides.')]
 class CreateDeckTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request): Response

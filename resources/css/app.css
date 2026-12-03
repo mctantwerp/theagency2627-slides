@@ -5,6 +5,7 @@
 @import './catalog/shell.css';
 @import './catalog/decks.css';
 @import './catalog/search.css';
+@import './catalog/ai.css';
 @import './player/player.css';
 @import './player/overview.css';
 @import './player/drawing.css';

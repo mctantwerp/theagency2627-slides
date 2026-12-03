@@ -1,6 +1,6 @@
 <?php
 
-use App\Mcp\Servers\SlidesServer;
+use App\Mcp\Servers\LocalSlidesServer;
 use App\Mcp\Tools\AddSlideTool;
 use App\Mcp\Tools\BumpVersionTool;
 use App\Mcp\Tools\CreateDeckTool;
@@ -64,7 +64,7 @@ it('describes every layout with an example that passes validation', function () 
         expect(app(SlideBodyValidator::class)->validate($key, $example))->toBe([]);
     }
 
-    SlidesServer::tool(ListLayoutsTool::class)->assertOk()->assertSee('::: column');
+    LocalSlidesServer::tool(ListLayoutsTool::class)->assertOk()->assertSee('::: column');
 });
 
 it('lists courses, topics and decks', function () {
@@ -72,16 +72,16 @@ it('lists courses, topics and decks', function () {
     $deck->topics()->attach(Topic::factory()->create(['slug' => 'git']));
     Deck::factory()->create(['slug' => 'ander']);
 
-    SlidesServer::tool(ListCoursesTool::class)->assertSee($deck->course->slug);
-    SlidesServer::tool(ListTopicsTool::class)->assertSee('git');
-    SlidesServer::tool(ListDecksTool::class, ['topic' => 'git'])->assertSee('demo')->assertDontSee('ander');
+    LocalSlidesServer::tool(ListCoursesTool::class)->assertSee($deck->course->slug);
+    LocalSlidesServer::tool(ListTopicsTool::class)->assertSee('git');
+    LocalSlidesServer::tool(ListDecksTool::class, ['topic' => 'git'])->assertSee('demo')->assertDontSee('ander');
 });
 
 it('creates a deck with new and existing topics', function () {
     $course = Course::factory()->create(['slug' => 'web']);
     Topic::factory()->create(['name' => 'Git', 'slug' => 'git']);
 
-    SlidesServer::tool(CreateDeckTool::class, [
+    LocalSlidesServer::tool(CreateDeckTool::class, [
         'title' => 'Git voor starters',
         'course' => 'web',
         'topics' => ['git', 'Terminal'],
@@ -98,8 +98,8 @@ it('creates a deck with new and existing topics', function () {
 it('gives a second deck with the same title its own slug', function () {
     Course::factory()->create(['slug' => 'web']);
 
-    SlidesServer::tool(CreateDeckTool::class, ['title' => 'Git', 'course' => 'web']);
-    SlidesServer::tool(CreateDeckTool::class, ['title' => 'Git', 'course' => 'web'])->assertSee('git-2');
+    LocalSlidesServer::tool(CreateDeckTool::class, ['title' => 'Git', 'course' => 'web']);
+    LocalSlidesServer::tool(CreateDeckTool::class, ['title' => 'Git', 'course' => 'web'])->assertSee('git-2');
 });
 
 it('updates only what is given', function () {
@@ -107,7 +107,7 @@ it('updates only what is given', function () {
     $deck->update(['label' => 'MCT']);
     $deck->topics()->attach(Topic::factory()->create());
 
-    SlidesServer::tool(UpdateDeckTool::class, ['deck' => 'demo', 'title' => 'Nieuw'])->assertOk();
+    LocalSlidesServer::tool(UpdateDeckTool::class, ['deck' => 'demo', 'title' => 'Nieuw'])->assertOk();
 
     expect($deck->fresh()->title)->toBe('Nieuw')
         ->and($deck->fresh()->label)->toBe('MCT')
@@ -117,8 +117,8 @@ it('updates only what is given', function () {
 it('adds a slide at the end or at a given number', function () {
     $deck = deckWithSlides('Een', 'Twee');
 
-    SlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'statement', 'title' => 'Drie'])->assertOk();
-    SlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'statement', 'title' => 'Nul', 'number' => 1])->assertOk();
+    LocalSlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'statement', 'title' => 'Drie'])->assertOk();
+    LocalSlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'statement', 'title' => 'Nul', 'number' => 1])->assertOk();
 
     expect(slideTitles($deck))->toBe(['Nul', 'Een', 'Twee', 'Drie'])
         ->and($deck->slides()->pluck('position')->all())->toBe([1, 2, 3, 4]);
@@ -127,7 +127,7 @@ it('adds a slide at the end or at a given number', function () {
 it('explains why a slide is refused', function () {
     $deck = deckWithSlides();
 
-    SlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'columns', 'title' => 'x', 'body' => 'nee'])
+    LocalSlidesServer::tool(AddSlideTool::class, ['deck' => 'demo', 'layout' => 'columns', 'title' => 'x', 'body' => 'nee'])
         ->assertHasErrors(['De layout "columns" heeft 2 of 3 "column"-blokken nodig, gevonden: 0.']);
 
     expect($deck->slides()->count())->toBe(0);
@@ -136,8 +136,8 @@ it('explains why a slide is refused', function () {
 it('updates a slide and validates the result as a whole', function () {
     $deck = deckWithSlides('Een');
 
-    SlidesServer::tool(UpdateSlideTool::class, ['deck' => 'demo', 'number' => 1, 'notes' => 'Rustig aan'])->assertOk();
-    SlidesServer::tool(UpdateSlideTool::class, ['deck' => 'demo', 'number' => 1, 'layout' => 'code'])
+    LocalSlidesServer::tool(UpdateSlideTool::class, ['deck' => 'demo', 'number' => 1, 'notes' => 'Rustig aan'])->assertOk();
+    LocalSlidesServer::tool(UpdateSlideTool::class, ['deck' => 'demo', 'number' => 1, 'layout' => 'code'])
         ->assertHasErrors(['De layout "code" heeft een codeblok nodig.']);
 
     $slide = $deck->slides()->sole();
@@ -150,27 +150,27 @@ it('updates a slide and validates the result as a whole', function () {
 it('moves and deletes slides', function () {
     $deck = deckWithSlides('Een', 'Twee', 'Drie');
 
-    SlidesServer::tool(MoveSlideTool::class, ['deck' => 'demo', 'number' => 3, 'to' => 1])->assertOk();
+    LocalSlidesServer::tool(MoveSlideTool::class, ['deck' => 'demo', 'number' => 3, 'to' => 1])->assertOk();
     expect(slideTitles($deck))->toBe(['Drie', 'Een', 'Twee']);
 
-    SlidesServer::tool(DeleteSlideTool::class, ['deck' => 'demo', 'number' => 2])->assertOk();
+    LocalSlidesServer::tool(DeleteSlideTool::class, ['deck' => 'demo', 'number' => 2])->assertOk();
     expect(slideTitles($deck))->toBe(['Drie', 'Twee'])
         ->and($deck->slides()->pluck('position')->all())->toBe([1, 2]);
 
-    SlidesServer::tool(DeleteSlideTool::class, ['deck' => 'demo', 'number' => 9])
+    LocalSlidesServer::tool(DeleteSlideTool::class, ['deck' => 'demo', 'number' => 9])
         ->assertHasErrors(['Slide 9 bestaat niet. Dit deck heeft 2 slides.']);
 });
 
 it('replaces a whole deck at once, or nothing', function () {
     $deck = deckWithSlides('Oud');
 
-    SlidesServer::tool(ReplaceSlidesTool::class, ['deck' => 'demo', 'slides' => [
+    LocalSlidesServer::tool(ReplaceSlidesTool::class, ['deck' => 'demo', 'slides' => [
         ['layout' => 'title', 'title' => 'A'],
         ['layout' => 'code', 'title' => 'B', 'body' => 'geen code'],
     ]])->assertHasErrors(['Slide 2: De layout "code" heeft een codeblok nodig.']);
     expect(slideTitles($deck))->toBe(['Oud']);
 
-    SlidesServer::tool(ReplaceSlidesTool::class, ['deck' => 'demo', 'slides' => [
+    LocalSlidesServer::tool(ReplaceSlidesTool::class, ['deck' => 'demo', 'slides' => [
         ['layout' => 'title', 'title' => 'A'],
         ['layout' => 'closing', 'title' => 'B', 'notes' => 'dag'],
     ]])->assertOk();
@@ -181,28 +181,28 @@ it('shows notes and unpublished decks', function () {
     $deck = deckWithSlides('Een');
     $deck->slides()->update(['notes' => 'Geheim']);
 
-    SlidesServer::tool(GetDeckTool::class, ['deck' => 'demo'])->assertSee(['Geheim', '"published":false']);
+    LocalSlidesServer::tool(GetDeckTool::class, ['deck' => 'demo'])->assertSee(['Geheim', '"published":false']);
 });
 
 it('bumps the version, publishes and unpublishes', function () {
     $deck = deckWithSlides('Een');
 
-    SlidesServer::tool(BumpVersionTool::class, ['deck' => 'demo', 'part' => 'minor'])->assertSee('1.1.0');
-    SlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertOk();
+    LocalSlidesServer::tool(BumpVersionTool::class, ['deck' => 'demo', 'part' => 'minor'])->assertSee('1.1.0');
+    LocalSlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertOk();
     expect($deck->fresh()->isPublished())->toBeTrue();
 
-    SlidesServer::tool(UnpublishDeckTool::class, ['deck' => 'demo'])->assertOk();
+    LocalSlidesServer::tool(UnpublishDeckTool::class, ['deck' => 'demo'])->assertOk();
     expect($deck->fresh()->isPublished())->toBeFalse();
 });
 
 it('refuses to publish an empty or broken deck', function () {
     $deck = deckWithSlides();
 
-    SlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertHasErrors(['Een deck zonder slides kan niet gepubliceerd worden.']);
+    LocalSlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertHasErrors(['Een deck zonder slides kan niet gepubliceerd worden.']);
 
     Slide::factory()->for($deck)->create(['layout_id' => Layout::where('key', 'code')->sole()->id, 'body' => null]);
 
-    SlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertHasErrors(['Slide 1: De layout "code" heeft een codeblok nodig.']);
+    LocalSlidesServer::tool(PublishDeckTool::class, ['deck' => 'demo'])->assertHasErrors(['Slide 1: De layout "code" heeft een codeblok nodig.']);
     expect($deck->fresh()->isPublished())->toBeFalse();
 });
 
@@ -211,7 +211,7 @@ it('uploads an image from base64', function () {
     $deck = deckWithSlides();
     $data = base64_encode(UploadedFile::fake()->image('x.png', 100, 50)->getContent());
 
-    SlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'Mijn Schema.png', 'alt' => 'Schema', 'data' => $data])
+    LocalSlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'Mijn Schema.png', 'alt' => 'Schema', 'data' => $data])
         ->assertOk()
         ->assertSee('media:mijn-schema.png');
 
@@ -223,7 +223,7 @@ it('uploads an image from a public url', function () {
     $deck = deckWithSlides();
     Http::fake(['*' => Http::response(UploadedFile::fake()->image('x.jpg', 80, 80)->getContent())]);
 
-    SlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'foto', 'alt' => 'Foto', 'url' => 'https://93.184.216.34/foto'])
+    LocalSlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'foto', 'alt' => 'Foto', 'url' => 'https://93.184.216.34/foto'])
         ->assertOk()
         ->assertSee('media:foto.jpg');
 });
@@ -232,7 +232,7 @@ it('never fetches from unsafe addresses', function (string $url) {
     Http::fake();
     deckWithSlides();
 
-    SlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'x', 'alt' => 'x', 'url' => $url])->assertHasErrors();
+    LocalSlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'x', 'alt' => 'x', 'url' => $url])->assertHasErrors();
 
     Http::assertNothingSent();
 })->with([
@@ -248,5 +248,5 @@ it('never fetches from unsafe addresses', function (string $url) {
 it('refuses data that is not a supported image', function (string $data) {
     deckWithSlides();
 
-    SlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'x.png', 'alt' => 'x', 'data' => $data])->assertHasErrors();
+    LocalSlidesServer::tool(UploadMediaTool::class, ['deck' => 'demo', 'filename' => 'x.png', 'alt' => 'x', 'data' => $data])->assertHasErrors();
 })->with([base64_encode('<svg></svg>'), '***geen base64***']);

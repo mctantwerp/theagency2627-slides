@@ -38,7 +38,9 @@ Op afstand: maak in het beheer onder **MCP-tokens** een token en voeg de server 
 claude mcp add --transport http slides https://jouw-domein/mcp --header "Authorization: Bearer TOKEN"
 ```
 
-Clients die OAuth vereisen (zoals connectors op claude.ai) worden nog niet ondersteund.
+Zonder token is dezelfde server publiek leesbaar (alleen gepubliceerde decks, zonder notities). Studenten vinden de uitleg op `/lessen-in-je-ai`.
+
+Schrijven kan alleen met een token. Clients die daarvoor OAuth vereisen (zoals connectors op claude.ai) worden nog niet ondersteund.
 
 ## Controles
 

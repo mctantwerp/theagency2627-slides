@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -15,6 +16,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Verhoog de versie: patch (kleine fix), minor (nieuwe inhoud) of major (grote herwerking).')]
 class BumpVersionTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request): Response

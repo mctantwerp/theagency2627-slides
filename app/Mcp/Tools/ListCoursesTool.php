@@ -3,6 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Models\Course;
+use App\Models\Deck;
+use Illuminate\Database\Eloquent\Builder;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -16,7 +18,12 @@ class ListCoursesTool extends Tool
 {
     public function handle(): Response
     {
-        return Response::json(Course::withCount('decks')->orderBy('position')->get()->map(fn (Course $course): array => [
+        $visible = function (Builder $decks): void {
+            /** @var Builder<Deck> $decks */
+            $decks->visibleToMcp();
+        };
+
+        return Response::json(Course::withCount(['decks' => $visible])->orderBy('position')->get()->map(fn (Course $course): array => [
             'course' => $course->slug,
             'code' => $course->code,
             'name' => $course->name,

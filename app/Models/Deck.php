@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Mcp\McpViewer;
 use App\Models\Concerns\Searchable;
 use Database\Factories\DeckFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -139,6 +140,21 @@ class Deck extends Model implements HasMedia
                 });
             });
         }
+    }
+
+    /**
+     * What the current MCP client may see: everything for the admin, published decks for the rest.
+     *
+     * @param  Builder<Deck>  $query
+     */
+    #[Scope]
+    protected function visibleToMcp(Builder $query): void
+    {
+        if (McpViewer::canManage()) {
+            return;
+        }
+
+        $query->published();
     }
 
     /** @return Attribute<string, never> */

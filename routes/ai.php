@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Middleware\AuthenticateOptionalMcpToken;
+use App\Mcp\Servers\LocalSlidesServer;
 use App\Mcp\Servers\SlidesServer;
 use Laravel\Mcp\Facades\Mcp;
 
+// Anyone may read. Managing needs the admin's token.
 Mcp::web('mcp', SlidesServer::class)
-    ->middleware(['auth:sanctum', 'can:manageSlides', 'throttle:120,1'])
+    ->middleware([AuthenticateOptionalMcpToken::class, 'throttle:mcp'])
     ->name('mcp.slides');
 
-// Runs as a local process on the machine that holds the database, so it needs no token.
-Mcp::local('slides', SlidesServer::class);
+Mcp::local('slides', LocalSlidesServer::class);

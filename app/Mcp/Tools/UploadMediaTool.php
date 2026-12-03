@@ -4,6 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Actions\FetchRemoteImage;
 use App\Actions\StoreSlideImageContents;
+use App\Mcp\Concerns\OnlyForAdmin;
 use App\Mcp\Concerns\WorksWithDecks;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -18,6 +19,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Voeg een afbeelding (jpg, png, webp) toe aan een deck, als base64 of via een https-adres. Geeft de Markdown terug.')]
 class UploadMediaTool extends Tool
 {
+    use OnlyForAdmin;
     use WorksWithDecks;
 
     public function handle(Request $request, FetchRemoteImage $fetch, StoreSlideImageContents $store): Response

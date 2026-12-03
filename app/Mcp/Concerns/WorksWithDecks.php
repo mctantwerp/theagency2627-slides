@@ -14,12 +14,12 @@ trait WorksWithDecks
     protected function deck(Request $request): Deck
     {
         $data = $request->validate([
-            'deck' => ['required', 'string', 'exists:decks,slug'],
-        ], [
-            'deck.exists' => 'Dit deck bestaat niet. Gebruik list-decks.',
+            'deck' => ['required', 'string'],
         ]);
 
-        return Deck::where('slug', $data['deck'])->sole();
+        // A hidden deck and a missing deck get the same answer.
+        return Deck::visibleToMcp()->where('slug', $data['deck'])->first()
+            ?? throw ValidationException::withMessages(['deck' => 'Dit deck bestaat niet. Gebruik list-decks.']);
     }
 
     protected function slide(Deck $deck, int $number): Slide

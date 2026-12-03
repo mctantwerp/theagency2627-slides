@@ -12,6 +12,9 @@ Route::get('/', [DecksController::class, 'index'])
     ->name('home')
     ->can('viewAny', Deck::class);
 
+Route::view('lessen-in-je-ai', 'ai.index')
+    ->name('ai.index');
+
 Route::get('zoeken', [SearchResultsController::class, 'index'])
     ->name('search.index');
 

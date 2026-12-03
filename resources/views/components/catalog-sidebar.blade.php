@@ -45,6 +45,8 @@
         </nav>
     @endif
 
+    <a href="{{ route('ai.index') }}" class="catalog-nav-link mt-8" @if(request()->routeIs('ai.index')) aria-current="page" @endif>Lessen in je AI</a>
+
     <div class="mt-auto pt-10">
         <img src="{{ asset('images/kdg/logo-black.png') }}" alt="Karel de Grote Hogeschool" class="w-32 opacity-60 dark:hidden">
         <img src="{{ asset('images/kdg/logo-white.png') }}" alt="Karel de Grote Hogeschool" class="hidden w-32 opacity-60 dark:block">
