@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@font-face {
+    font-family: 'KdG';
+    src:
+        url('../fonts/KdG-Regular.woff2') format('woff2'),
+        url('../fonts/KdG-Regular.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-display: 'KdG', 'Inter', sans-serif;
+}
+
+@theme static {
+    --color-kdg-red: #ff645a;
+    --color-kdg-pink: #ff9bd2;
+    --color-kdg-orange: #ff873c;
+    --color-kdg-peach: #ebb991;
+    --color-kdg-lime: #cdeb32;
+    --color-kdg-mint-light: #dcf0b9;
+    --color-kdg-green: #37be87;
+    --color-kdg-mint: #8cdcb9;
+    --color-kdg-teal: #5aaab4;
+    --color-kdg-sky: #8cc8d2;
+    --color-kdg-blue: #6991c8;
+    --color-kdg-periwinkle: #a0b4dc;
+    --color-kdg-violet: #8c82b4;
+    --color-kdg-lavender: #d7bef0;
+    --color-kdg-taupe: #b9b4a0;
+    --color-kdg-sand: #e1dcc3;
+    --color-kdg-grey: #cdd2d2;
+    --color-kdg-ice: #e6f0f0;
+}
