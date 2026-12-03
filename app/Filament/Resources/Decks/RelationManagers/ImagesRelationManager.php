@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Decks\RelationManagers;
 
 use App\Actions\StoreSlideImage;
 use App\Models\Deck;
-use App\Models\Image;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -16,6 +15,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class ImagesRelationManager extends RelationManager
 {
@@ -58,12 +58,12 @@ class ImagesRelationManager extends RelationManager
             ->columns([
                 ImageColumn::make('preview')
                     ->label('')
-                    ->state(fn (Image $record): string => $record->url($record->variantWidths()[0]))
+                    ->state(fn (Media $record): string => $record->getUrl('web'))
                     ->checkFileExistence(false),
                 TextColumn::make('name')->label('Naam')->searchable(),
                 TextColumn::make('markdown')
                     ->label('Markdown (klik om te kopiëren)')
-                    ->state(fn (Image $record): string => $record->markdown())
+                    ->state(fn (Media $record): string => "![{$record->getCustomProperty('alt')}](media:{$record->name})")
                     ->fontFamily('mono')
                     ->copyable()
                     ->wrap(),
@@ -71,7 +71,7 @@ class ImagesRelationManager extends RelationManager
             ->headerActions([
                 CreateAction::make()
                     ->label('Afbeelding uploaden')
-                    ->using(function (array $data): Image {
+                    ->using(function (array $data): Media {
                         /** @var TemporaryUploadedFile $file */
                         $file = $data['file'];
 
@@ -82,7 +82,13 @@ class ImagesRelationManager extends RelationManager
                     }),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()
+                    ->mutateRecordDataUsing(fn (array $data, Media $record): array => ['alt' => $record->getCustomProperty('alt')])
+                    ->using(function (Media $record, array $data): Media {
+                        $record->setCustomProperty('alt', $data['alt'])->save();
+
+                        return $record;
+                    }),
                 DeleteAction::make(),
             ]);
     }

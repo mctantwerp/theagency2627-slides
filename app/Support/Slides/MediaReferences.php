@@ -3,7 +3,7 @@
 namespace App\Support\Slides;
 
 use App\Models\Deck;
-use App\Models\Image;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class MediaReferences
 {
@@ -32,12 +32,14 @@ class MediaReferences
         ) ?? $html;
     }
 
-    private function tag(Image $image, string $escapedAlt): string
+    private function tag(Media $image, string $escapedAlt): string
     {
-        $alt = $escapedAlt === '' ? e($image->alt) : $escapedAlt;
-        $source = e($image->url());
-        $sources = e($image->srcset());
+        $alt = $escapedAlt === '' ? e($image->getCustomProperty('alt')) : $escapedAlt;
+        $source = e($image->getUrl('web'));
+        $sources = e($image->getSrcset('web'));
+        $width = (int) $image->getCustomProperty('width');
+        $height = (int) $image->getCustomProperty('height');
 
-        return "<img src=\"{$source}\" srcset=\"{$sources}\" sizes=\"(max-width: 800px) 100vw, 60vw\" width=\"{$image->width}\" height=\"{$image->height}\" alt=\"{$alt}\" loading=\"lazy\">";
+        return "<img src=\"{$source}\" srcset=\"{$sources}\" sizes=\"(max-width: 800px) 100vw, 60vw\" width=\"{$width}\" height=\"{$height}\" alt=\"{$alt}\" loading=\"lazy\">";
     }
 }

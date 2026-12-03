@@ -13,14 +13,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /** @property Carbon|null $published_at */
 #[Fillable(['course_id', 'title', 'slug', 'label', 'intro', 'version_major', 'version_minor', 'version_patch', 'published_at'])]
-class Deck extends Model
+class Deck extends Model implements HasMedia
 {
     /** @use HasFactory<DeckFactory> */
     use HasFactory;
+
+    use InteractsWithMedia;
 
     /** @var array<string, int> */
     protected $attributes = [
@@ -29,18 +36,27 @@ class Deck extends Model
         'version_patch' => 0,
     ];
 
-    protected static function booted(): void
+    public function registerMediaCollections(): void
     {
-        // The database cascade skips model events, which remove the image files.
-        static::deleting(function (Deck $deck): void {
-            $deck->images->each->delete();
-        });
+        $this->addMediaCollection('images')
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 
-    /** @return HasMany<Image, $this> */
-    public function images(): HasMany
+    public function registerMediaConversions(?Media $media = null): void
     {
-        return $this->hasMany(Image::class);
+        $this->addMediaConversion('web')
+            ->performOnCollections('images')
+            ->withResponsiveImages()
+            ->nonQueued()
+            ->fit(Fit::Max, 1920, 6000)
+            ->format('webp')
+            ->quality(82);
+    }
+
+    /** @return MorphMany<Media, $this> */
+    public function images(): MorphMany
+    {
+        return $this->media()->where('collection_name', 'images');
     }
 
     /** @return HasOne<Slide, $this> */

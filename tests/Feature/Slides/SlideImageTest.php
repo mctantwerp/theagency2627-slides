@@ -4,14 +4,15 @@ use App\Actions\StoreSlideImage;
 use App\Filament\Resources\Decks\Pages\EditDeck;
 use App\Filament\Resources\Decks\RelationManagers\ImagesRelationManager;
 use App\Models\Deck;
-use App\Models\Image;
 use App\Models\User;
 use App\Support\Slides\SlideBodyValidator;
 use App\Support\Slides\SlideMarkdown;
 use Filament\Actions\CreateAction;
+use Filament\Actions\EditAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 use function Pest\Livewire\livewire;
 
@@ -19,27 +20,34 @@ beforeEach(function () {
     Storage::fake('public');
 });
 
-function storeImage(Deck $deck, string $filename = 'Schema Git.png', int $width = 2400, string $alt = 'Schema van Git'): Image
+function storeImage(Deck $deck, string $filename = 'Schema Git.png', int $width = 2400, string $alt = 'Schema van Git'): Media
 {
     $file = UploadedFile::fake()->image($filename, $width, (int) ($width / 2));
 
     return app(StoreSlideImage::class)->execute($deck, $file->getPathname(), $filename, $alt);
 }
 
-it('stores an image with a stable name and webp variants', function () {
+it('stores an image with a stable name and responsive webp versions', function () {
     $image = storeImage(Deck::factory()->create());
 
     expect($image->name)->toBe('schema-git.png')
-        ->and([$image->width, $image->height])->toBe([2400, 1200])
-        ->and($image->variantWidths())->toBe([640, 1280, 1920]);
+        ->and($image->getCustomProperty('width'))->toBe(2400)
+        ->and($image->getUrl('web'))->toEndWith('.webp')
+        ->and($image->getSrcset('web'))->toContain('.webp 1920w');
 
-    foreach ($image->variantWidths() as $width) {
-        Storage::disk('public')->assertExists("slide-images/{$image->directory}/{$width}.webp");
-    }
+    Storage::disk('public')->assertExists($image->getPathRelativeToRoot('web'));
 });
 
 it('never scales a small image up', function () {
-    expect(storeImage(Deck::factory()->create(), width: 900)->variantWidths())->toBe([640, 900]);
+    preg_match_all('/ (\d+)w/', storeImage(Deck::factory()->create(), width: 900)->getSrcset('web'), $matches);
+
+    expect(max($matches[1]))->toEqual(900);
+});
+
+it('does not expose the numeric id in the file path', function () {
+    $image = storeImage(Deck::factory()->create());
+
+    expect($image->getPathRelativeToRoot())->toBe("media/{$image->uuid}/schema-git.png");
 });
 
 it('keeps names unique within a deck', function () {
@@ -61,7 +69,7 @@ it('removes the files together with the image or its deck', function (string $ta
     $target === 'deck' ? $deck->delete() : $image->delete();
 
     expect(Storage::disk('public')->allFiles())->toBe([])
-        ->and(Image::count())->toBe(0);
+        ->and(Media::count())->toBe(0);
 })->with(['image', 'deck']);
 
 it('turns a media reference into a responsive image', function () {
@@ -70,7 +78,7 @@ it('turns a media reference into a responsive image', function () {
 
     $html = app(SlideMarkdown::class)->toHtml('![](media:schema-git.png)', $deck);
 
-    expect($html)->toContain('alt="Schema van Git"', '640.webp 640w', '1920.webp 1920w', 'width="2400"', 'height="1200"')
+    expect($html)->toContain('alt="Schema van Git"', '.webp 1920w', 'width="2400"', 'height="1200"')
         ->not->toContain('media:');
 });
 
@@ -117,6 +125,20 @@ it('uploads an image in the admin', function () {
         ->assertHasNoFormErrors();
 
     expect($deck->images()->sole()->name)->toBe('foto.jpg');
+});
+
+it('changes the alt text in the admin', function () {
+    config()->set('admin.email', 'admin@example.com');
+    $this->actingAs(User::factory()->create(['email' => 'admin@example.com']));
+    $deck = Deck::factory()->create();
+    $image = storeImage($deck);
+
+    livewire(ImagesRelationManager::class, ['ownerRecord' => $deck, 'pageClass' => EditDeck::class])
+        ->callAction(TestAction::make(EditAction::class)->table($image), ['alt' => 'Nieuw'])
+        ->assertHasNoFormErrors();
+
+    expect($image->fresh()->getCustomProperty('alt'))->toBe('Nieuw')
+        ->and($image->fresh()->getCustomProperty('width'))->toBe(2400);
 });
 
 it('refuses an upload without alt text or of the wrong type', function () {

@@ -3,45 +3,34 @@
 namespace App\Actions;
 
 use App\Models\Deck;
-use App\Models\Image;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Spatie\Image\Enums\ImageDriver;
-use Spatie\Image\Image as ImageFile;
+use Spatie\Image\Image;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class StoreSlideImage
 {
-    public function execute(Deck $deck, string $sourcePath, string $filename, string $alt): Image
+    public function execute(Deck $deck, string $sourcePath, string $filename, string $alt): Media
     {
         if (blank($alt)) {
             throw new InvalidArgumentException('An image needs an alt text.');
         }
 
-        $source = ImageFile::useImageDriver(ImageDriver::Gd)->loadFile($sourcePath);
+        $source = Image::useImageDriver(ImageDriver::Gd)->loadFile($sourcePath);
+        $name = $this->uniqueName($deck, $filename);
 
-        $image = new Image([
-            'deck_id' => $deck->id,
-            'name' => $this->uniqueName($deck, $filename),
-            'alt' => trim($alt),
-            'directory' => Str::random(32),
-            'width' => $source->getWidth(),
-            'height' => $source->getHeight(),
-        ]);
-
-        Storage::disk('public')->makeDirectory($image->path());
-
-        foreach ($image->variantWidths() as $width) {
-            ImageFile::useImageDriver(ImageDriver::Gd)
-                ->loadFile($sourcePath)
-                ->width($width)
-                ->quality(82)
-                ->save(Storage::disk('public')->path("{$image->path()}/{$width}.webp"));
-        }
-
-        $image->save();
-
-        return $image;
+        return $deck
+            ->addMedia($sourcePath)
+            ->preservingOriginal()
+            ->usingName($name)
+            ->usingFileName($name)
+            ->withCustomProperties([
+                'alt' => trim($alt),
+                'width' => $source->getWidth(),
+                'height' => $source->getHeight(),
+            ])
+            ->toMediaCollection('images');
     }
 
     private function uniqueName(Deck $deck, string $filename): string
