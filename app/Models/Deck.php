@@ -108,7 +108,7 @@ class Deck extends Model implements HasMedia
     protected function forCatalog(Builder $query): void
     {
         $query->published()
-            ->with(['course', 'topics', 'coverSlide.layout'])
+            ->with(['course.branding.colors', 'course.branding.media', 'topics', 'coverSlide.layout'])
             ->withCount('slides')
             ->orderBy('title');
     }

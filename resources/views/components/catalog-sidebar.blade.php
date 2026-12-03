@@ -18,7 +18,7 @@
             @foreach($courses as $course)
                 <li>
                     <a href="{{ route('courses.show', $course) }}" class="catalog-nav-link" @if(request()->url() === route('courses.show', $course)) aria-current="page" @endif>
-                        <span class="catalog-dot" style="background: var(--color-kdg-{{ $course->color }})"></span>
+                        <span class="catalog-dot" style="background: {{ $course->accent() }}"></span>
                         <span class="catalog-code">{{ $course->code }}</span>
                         <span class="flex-1">{{ $course->name }}</span>
                         <span class="catalog-count">{{ $course->decks_count }}</span>

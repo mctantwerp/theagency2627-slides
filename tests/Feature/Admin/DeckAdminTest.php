@@ -160,7 +160,7 @@ it('creates a course at the end of the list', function () {
     Course::factory()->create(['position' => 3]);
 
     livewire(ManageCourses::class)
-        ->callAction(CreateAction::class, ['code' => '1.1', 'name' => 'Design', 'slug' => 'design', 'color' => 'red'])
+        ->callAction(CreateAction::class, ['code' => '1.1', 'name' => 'Design', 'slug' => 'design'])
         ->assertHasNoFormErrors();
 
     expect(Course::where('slug', 'design')->sole()->position)->toBe(4);

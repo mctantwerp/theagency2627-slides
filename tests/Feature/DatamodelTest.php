@@ -5,6 +5,7 @@ use App\Models\Deck;
 use App\Models\Layout;
 use App\Models\Slide;
 use App\Models\Topic;
+use Database\Seeders\BrandingSeeder;
 use Database\Seeders\CourseSeeder;
 use Database\Seeders\ExampleDeckSeeder;
 use Database\Seeders\LayoutSeeder;
@@ -89,8 +90,8 @@ it('seeds the ten layouts once', function () {
 });
 
 it('seeds an example deck that uses every layout', function () {
-    $this->seed([LayoutSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
-    $this->seed([LayoutSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
+    $this->seed([LayoutSeeder::class, BrandingSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
+    $this->seed([LayoutSeeder::class, BrandingSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
 
     $deck = Deck::published()->sole();
 

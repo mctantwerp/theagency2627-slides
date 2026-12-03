@@ -8,14 +8,44 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
-#[Fillable(['code', 'name', 'slug', 'color', 'position'])]
+#[Fillable(['code', 'name', 'slug', 'branding_id', 'branding_color_id', 'position'])]
 class Course extends Model
 {
     /** @use HasFactory<CourseFactory> */
     use HasFactory;
+
+    /** @return BelongsTo<Branding, $this> */
+    public function branding(): BelongsTo
+    {
+        return $this->belongsTo(Branding::class);
+    }
+
+    /** @return BelongsTo<BrandingColor, $this> */
+    public function color(): BelongsTo
+    {
+        return $this->belongsTo(BrandingColor::class, 'branding_color_id');
+    }
+
+    public function theme(): Branding
+    {
+        return $this->branding ?? Branding::default();
+    }
+
+    /**
+     * The chosen color while it belongs to the current branding, otherwise the first of that branding.
+     */
+    public function accent(): string
+    {
+        $colors = $this->theme()->colors;
+
+        return $colors->firstWhere('id', $this->branding_color_id)->hex
+            ?? $colors->first()->hex
+            ?? '#8c82b4';
+    }
 
     /** @return HasMany<Deck, $this> */
     public function decks(): HasMany
@@ -44,6 +74,7 @@ class Course extends Model
                     $decks->whereRelation('topics', 'topics.id', $topic->id);
                 }
             }])
+            ->with(['branding.colors', 'branding.media'])
             ->orderBy('position');
     }
 

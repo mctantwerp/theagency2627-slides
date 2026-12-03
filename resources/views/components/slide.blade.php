@@ -1,12 +1,15 @@
 <div class="slide-frame">
-    <article class="slide layout-{{ $layout }}" style="--accent: var(--color-kdg-{{ $deck->course->color }})">
-        @if(in_array($layout, ['title', 'closing']))
-            <span class="slide-watermark" aria-hidden="true">KdG</span>
+    <article
+        class="slide layout-{{ $layout }}"
+        style="--accent: {{ $accent }}; --on-accent: {{ $onAccent }};@if($theme->fontFamily('title_font')) --slide-title-font: '{{ $theme->fontFamily('title_font') }}';@endif @if($theme->fontFamily('body_font')) --slide-body-font: '{{ $theme->fontFamily('body_font') }}';@endif"
+    >
+        @if(in_array($layout, ['title', 'closing']) && $theme->watermark_text)
+            <span class="slide-watermark" aria-hidden="true">{{ $theme->watermark_text }}</span>
         @endif
 
         <header class="slide-header">
             <span class="slide-marker" aria-hidden="true"></span>
-            Multimedia &amp; Creatieve Technologie · {{ $deck->course->code }} {{ $deck->course->name }}
+            {{ $theme->header_text }} · {{ $deck->course->code }} {{ $deck->course->name }}
         </header>
 
         <div class="slide-content">
@@ -14,11 +17,11 @@
         </div>
 
         <footer class="slide-footer">
-            <img
-                class="slide-logo"
-                src="{{ asset($layout === 'closing' ? 'images/kdg/logo-white.png' : 'images/kdg/logo-black.png') }}"
-                alt="Karel de Grote Hogeschool"
-            >
+            @if($logo)
+                <img class="slide-logo" src="{{ $logo }}" alt="{{ $theme->name }}">
+            @else
+                <span></span>
+            @endif
             <p>
                 {{ $deck->title }} · v{{ $deck->version }}
                 <span class="slide-page">{{ sprintf('%02d', $number) }} / {{ sprintf('%02d', $total) }}</span>

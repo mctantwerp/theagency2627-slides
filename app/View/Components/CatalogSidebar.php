@@ -19,7 +19,7 @@ class CatalogSidebar extends Component
         };
 
         return view('components.catalog-sidebar', [
-            'courses' => Course::withCount(['decks' => $publishedOnly])->orderBy('position')->get(),
+            'courses' => Course::withCount(['decks' => $publishedOnly])->with(['branding.colors', 'branding.media'])->orderBy('position')->get(),
             'topics' => Topic::whereHas('decks', $publishedOnly)->withCount(['decks' => $publishedOnly])->orderBy('name')->get(),
         ]);
     }

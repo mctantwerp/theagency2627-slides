@@ -13,7 +13,8 @@ return new class extends Migration
             $table->string('code');
             $table->string('name');
             $table->string('slug')->unique();
-            $table->string('color');
+            $table->foreignId('branding_id')->nullable()->constrained()->restrictOnDelete();
+            $table->foreignId('branding_color_id')->nullable()->constrained()->nullOnDelete();
             $table->unsignedInteger('position')->default(0);
             $table->timestamps();
         });

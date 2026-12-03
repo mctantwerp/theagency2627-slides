@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     @fonts
+    <x-branding-fonts />
     @vite('resources/css/app.css')
 </head>
 <body>

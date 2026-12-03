@@ -7,7 +7,7 @@
     data-slug="{{ $deck->slug }}"
     data-number="{{ $number }}"
     data-total="{{ $deck->slides->count() }}"
-    style="--accent: var(--color-kdg-{{ $deck->course->color }})"
+    style="--accent: {{ $deck->course->accent() }}"
     @if($presenter) data-presenter @endif
 >
     <x-player.bar :deck="$deck" :number="$number" :presenter="$presenter" />

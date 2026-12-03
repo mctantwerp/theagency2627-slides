@@ -4,12 +4,13 @@ use App\Models\Deck;
 use App\Models\Slide;
 use App\Models\User;
 use App\Support\Slides\SlideBodyValidator;
+use Database\Seeders\BrandingSeeder;
 use Database\Seeders\CourseSeeder;
 use Database\Seeders\ExampleDeckSeeder;
 use Database\Seeders\LayoutSeeder;
 
 beforeEach(function () {
-    $this->seed([LayoutSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
+    $this->seed([LayoutSeeder::class, BrandingSeeder::class, CourseSeeder::class, ExampleDeckSeeder::class]);
     $this->deck = Deck::sole();
 });
 

@@ -7,6 +7,7 @@
     <title>{{ $title }}</title>
     @include('partials.theme')
     @fonts
+    <x-branding-fonts />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-neutral-100 font-sans text-black antialiased dark:bg-neutral-950 dark:text-neutral-100">

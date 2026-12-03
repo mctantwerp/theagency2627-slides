@@ -18,7 +18,6 @@ class CourseFactory extends Factory
             'code' => fake()->randomElement(['0.0', '2.1', '2.2', '3.1']),
             'name' => Str::ucfirst($name),
             'slug' => Str::slug($name),
-            'color' => 'violet',
             'position' => 0,
         ];
     }
