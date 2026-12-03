@@ -2,6 +2,10 @@
 
 return [
 
+    'chrome' => [
+        'path' => env('CHROME_PATH'),
+    ],
+
     'node' => [
         'binary' => env('NODE_BINARY'),
     ],

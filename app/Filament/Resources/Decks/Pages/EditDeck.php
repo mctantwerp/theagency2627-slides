@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Decks\Pages;
 
+use App\Filament\Actions\DeckExportActions;
 use App\Filament\Resources\Decks\DeckResource;
 use App\Models\Deck;
 use Filament\Actions\Action;
@@ -38,6 +39,7 @@ class EditDeck extends EditRecord
                 ->label(fn (): string => 'Versie verhogen')
                 ->button()
                 ->color('gray'),
+            DeckExportActions::group()->button()->color('gray'),
             DeleteAction::make(),
         ];
     }

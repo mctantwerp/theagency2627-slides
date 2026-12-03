@@ -13,7 +13,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Vul `ADMIN_EMAIL`, `ADMIN_PASSWORD` en `NODE_BINARY` (uitvoer van `which node`, nodig voor syntax highlighting) in `.env` in, en dan:
+Vul `ADMIN_EMAIL` en `ADMIN_PASSWORD` in `.env` in, en dan:
 
 ```bash
 php artisan migrate --seed
@@ -41,6 +41,18 @@ claude mcp add --transport http slides https://jouw-domein/mcp --header "Authori
 Zonder token is dezelfde server publiek leesbaar (alleen gepubliceerde decks, zonder notities). Studenten vinden de uitleg op `/lessen-in-je-ai`.
 
 Schrijven kan alleen met een token. Clients die daarvoor OAuth vereisen (zoals connectors op claude.ai) worden nog niet ondersteund.
+
+## Exporteren
+
+In het beheer exporteer je een deck naar PDF of PPTX, of alles als zip. De export gebruikt de gebouwde stijlen en een eigen headless Chrome. `npm run build` zorgt voor allebei.
+
+Een export van meerdere decks loopt in de wachtrij, dus daarvoor moet een worker draaien:
+
+```bash
+php artisan queue:work --timeout=3600
+```
+
+Vanaf de terminal kan het zonder worker: `php artisan decks:export`. De zips staan in `storage/app/private/exports`.
 
 ## Controles
 

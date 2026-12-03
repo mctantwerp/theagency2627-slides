@@ -3,6 +3,7 @@
 use App\Http\Controllers\CoursesController;
 use App\Http\Controllers\DeckPresentersController;
 use App\Http\Controllers\DecksController;
+use App\Http\Controllers\ExportsController;
 use App\Http\Controllers\SearchResultsController;
 use App\Http\Controllers\TopicsController;
 use App\Models\Deck;
@@ -35,3 +36,8 @@ Route::get('decks/{deck}/presenter/{number?}', [DeckPresentersController::class,
     ->name('decks.presenter')
     ->whereNumber('number')
     ->can('view', 'deck');
+
+Route::get('exports/{file}', [ExportsController::class, 'show'])
+    ->name('exports.show')
+    ->where('file', '[A-Za-z0-9_-]+\.zip')
+    ->can('manageSlides');

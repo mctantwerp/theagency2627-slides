@@ -2,20 +2,17 @@
 
 namespace App\Support\Slides\Markdown;
 
+use App\Support\NodeBinary;
 use Spatie\ShikiPhp\Shiki;
-use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
-/**
- * PHP-FPM does not share the shell's PATH, so the Node binary has to be configurable.
- */
 class NodeShiki extends Shiki
 {
     /** @param mixed ...$arguments */
     protected function callShiki(...$arguments): string
     {
         $process = new Process(
-            [config('services.node.binary') ?: (new ExecutableFinder)->find('node', 'node'), 'shiki.js'],
+            [(new NodeBinary)->path(), 'shiki.js'],
             $this->getWorkingDirPath(),
             null,
             json_encode(array_values($arguments), JSON_THROW_ON_ERROR),

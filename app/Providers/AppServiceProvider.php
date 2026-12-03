@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Support\Export\BrowsershotRenderer;
+use App\Support\Export\SlideRenderer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(SlideRenderer::class, BrowsershotRenderer::class);
     }
 
     /**
@@ -23,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('manageSlides', fn (User $user): bool => $user->isAdmin());
+
         // A whole class often shares one address, so the anonymous limit cannot be tight.
         RateLimiter::for('mcp', function (Request $request): Limit {
             if ($request->user() instanceof User) {

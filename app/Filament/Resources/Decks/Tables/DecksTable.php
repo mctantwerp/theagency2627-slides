@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\Decks\Tables;
 
+use App\Filament\Actions\DeckExportActions;
+use App\Filament\Actions\QueueDeckExport;
 use App\Models\Deck;
+use Filament\Actions\BulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class DecksTable
 {
@@ -33,6 +37,13 @@ class DecksTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeckExportActions::group(),
+            ])
+            ->toolbarActions([
+                BulkAction::make('exportSelection')
+                    ->label('Exporteren (zip)')
+                    ->deselectRecordsAfterCompletion()
+                    ->action(fn (Collection $records) => QueueDeckExport::start($records->modelKeys())),
             ]);
     }
 }
