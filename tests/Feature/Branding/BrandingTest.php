@@ -17,6 +17,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Livewire\livewire;
 
@@ -158,6 +159,28 @@ it('creates a branding with colors, logo and font in the admin', function () {
     expect($branding->colors->pluck('hex')->all())->toBe(['#14213d'])
         ->and($branding->getFirstMedia('logo'))->not->toBeNull()
         ->and($branding->getFirstMedia('title_font')->file_name)->toBe('title_font.woff2');
+});
+
+it('stores uploads from the admin where visitors can reach them', function () {
+    Storage::fake('local');
+    config()->set('filesystems.default', 'local');
+    config()->set('filament.default_filesystem_disk', 'local');
+    asAdmin();
+
+    livewire(CreateBranding::class)
+        ->fillForm([
+            'name' => 'Publiek',
+            'header_text' => 'x',
+            'colors' => [['name' => 'Zwart', 'hex' => '#000000']],
+            'logo' => UploadedFile::fake()->image('logo.png', 300, 100),
+            'logo_inverse' => UploadedFile::fake()->image('wit.png', 300, 100),
+            'title_font' => UploadedFile::fake()->create('titel.ttf', 5),
+            'body_font' => UploadedFile::fake()->create('tekst.ttf', 5),
+        ])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(Branding::where('name', 'Publiek')->sole()->media->pluck('disk')->unique()->all())->toBe(['public']);
 });
 
 it('refuses unsafe input in the admin', function () {

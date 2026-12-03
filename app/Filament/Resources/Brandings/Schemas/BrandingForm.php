@@ -68,6 +68,10 @@ class BrandingForm
         return SpatieMediaLibraryFileUpload::make($collection)
             ->label("{$label} (png of webp)")
             ->collection($collection)
+            ->disk(config('media-library.disk_name'))
+            // Filament defaults to the private disk, which visitors cannot read.
+            ->disk('public')
+            ->visibility('public')
             ->acceptedFileTypes(['image/png', 'image/webp'])
             ->maxSize(4096);
     }
@@ -78,6 +82,10 @@ class BrandingForm
         return SpatieMediaLibraryFileUpload::make($collection)
             ->label("{$label} (woff2, woff, ttf of otf)")
             ->collection($collection)
+            ->disk(config('media-library.disk_name'))
+            // Filament defaults to the private disk, which visitors cannot read.
+            ->disk('public')
+            ->visibility('public')
             ->rules(['extensions:woff2,woff,ttf,otf'])
             ->maxSize(2048)
             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => $collection.'.'.strtolower($file->getClientOriginalExtension()));
