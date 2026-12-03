@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\DeckFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Fillable(['course_id', 'title', 'slug', 'label', 'intro', 'version_major', 'version_minor', 'version_patch', 'published_at'])]
+class Deck extends Model
+{
+    /** @use HasFactory<DeckFactory> */
+    use HasFactory;
+
+    /** @var array<string, int> */
+    protected $attributes = [
+        'version_major' => 1,
+        'version_minor' => 0,
+        'version_patch' => 0,
+    ];
+
+    /** @return BelongsTo<Course, $this> */
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
+
+    /** @return BelongsToMany<Topic, $this> */
+    public function topics(): BelongsToMany
+    {
+        return $this->belongsToMany(Topic::class);
+    }
+
+    /** @return HasMany<Slide, $this> */
+    public function slides(): HasMany
+    {
+        return $this->hasMany(Slide::class)->orderBy('position');
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    /** @param Builder<Deck> $query */
+    #[Scope]
+    protected function published(Builder $query): void
+    {
+        $query->where('published_at', '<=', now());
+    }
+
+    /** @return Attribute<string, never> */
+    protected function version(): Attribute
+    {
+        return Attribute::get($this->formatVersion(...));
+    }
+
+    private function formatVersion(): string
+    {
+        return "{$this->version_major}.{$this->version_minor}.{$this->version_patch}";
+    }
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
+    }
+}

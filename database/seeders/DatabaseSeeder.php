@@ -8,6 +8,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(AdminUserSeeder::class);
+        $this->call([
+            AdminUserSeeder::class,
+            LayoutSeeder::class,
+            CourseSeeder::class,
+        ]);
+
+        if (app()->isLocal()) {
+            $this->call(ExampleDeckSeeder::class);
+        }
     }
 }
