@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CoursesController;
+use App\Http\Controllers\DeckPresentersController;
 use App\Http\Controllers\DecksController;
 use App\Http\Controllers\TopicsController;
 use App\Models\Deck;
@@ -22,3 +23,8 @@ Route::get('decks/{deck}/{number?}', [DecksController::class, 'show'])
     ->name('decks.show')
     ->whereNumber('number')
     ->can('view', 'deck');
+
+Route::get('decks/{deck}/presenter/{number?}', [DeckPresentersController::class, 'show'])
+    ->name('decks.presenter')
+    ->whereNumber('number')
+    ->can('present', 'deck');

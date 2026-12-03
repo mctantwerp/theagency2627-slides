@@ -15,6 +15,8 @@ export function initKeyboard(state, actions) {
         F: actions.toggleFullscreen,
         d: actions.toggleDrawing,
         D: actions.toggleDrawing,
+        s: actions.present,
+        S: actions.present,
         Escape: actions.escape,
     };
 

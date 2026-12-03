@@ -39,6 +39,7 @@ export function createDrawingStore() {
             drawing.shapes = drawing.history.pop();
             notify(slide);
         },
+        drawings: () => [...slides].filter(([, { shapes }]) => shapes.length > 0).map(([slide, { shapes }]) => [slide, shapes]),
         subscribe: (listener) => listeners.push(listener),
     };
 }

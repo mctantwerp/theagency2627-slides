@@ -13,6 +13,15 @@ class DeckPolicy
         return true;
     }
 
+    public function present(?User $user, Deck $deck): Response
+    {
+        if ($user?->isAdmin()) {
+            return Response::allow();
+        }
+
+        return Response::denyAsNotFound();
+    }
+
     public function view(?User $user, Deck $deck): Response
     {
         if ($deck->isPublished()) {

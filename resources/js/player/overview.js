@@ -1,3 +1,5 @@
+import { copySlide } from './preview';
+
 export function initOverview(player, state) {
     const overview = player.querySelector('[data-overview]');
     const grid = player.querySelector('[data-overview-grid]');
@@ -47,11 +49,9 @@ export function initOverview(player, state) {
 function thumbnail(slide) {
     const number = slide.dataset.slide;
     const button = document.createElement('button');
-    const preview = slide.querySelector('.slide-frame').cloneNode(true);
+    const preview = copySlide(slide);
     const label = document.createElement('span');
 
-    preview.inert = true;
-    preview.querySelectorAll('iframe').forEach((frame) => frame.remove());
     label.textContent = number.padStart(2, '0');
 
     button.type = 'button';

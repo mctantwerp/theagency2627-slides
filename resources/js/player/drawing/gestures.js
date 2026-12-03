@@ -1,7 +1,7 @@
 import { findShape, isDot, translate } from './geometry.js';
 import { drawLaser, render } from './render.js';
 
-export function initGestures({ canvas, surface, store, textInput, settings, slide }) {
+export function initGestures({ canvas, surface, store, textInput, settings, slide, onLaser }) {
     const context = canvas.getContext('2d');
     let gesture = null;
 
@@ -120,6 +120,7 @@ export function initGestures({ canvas, surface, store, textInput, settings, slid
         if (settings.tool === 'laser') {
             redraw();
             drawLaser(context, point);
+            onLaser(point);
 
             return;
         }
@@ -145,11 +146,19 @@ export function initGestures({ canvas, surface, store, textInput, settings, slid
     canvas.addEventListener('pointerleave', () => {
         if (settings.tool === 'laser') {
             redraw();
+            onLaser(null);
         }
     });
 
     return {
         redraw: () => redraw(),
+        showLaser: (point) => {
+            redraw();
+
+            if (point) {
+                drawLaser(context, point);
+            }
+        },
         // A stroke must not continue onto another slide.
         abort: () => {
             gesture = null;

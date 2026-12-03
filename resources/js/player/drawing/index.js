@@ -13,10 +13,19 @@ export function initDrawing(player, state) {
     const store = createDrawingStore();
     const settings = { tool: null, color: null };
     const textInput = createTextInput(stage, canvas);
+    const laserListeners = [];
     let gestures = null;
     const surface = createSurface(stage, canvas, () => gestures?.redraw());
 
-    gestures = initGestures({ canvas, surface, store, textInput, settings, slide: state.current });
+    gestures = initGestures({
+        canvas,
+        surface,
+        store,
+        textInput,
+        settings,
+        slide: state.current,
+        onLaser: (point) => laserListeners.forEach((listener) => listener({ slide: state.current(), point })),
+    });
 
     const isActive = () => !toolbar.hidden;
 
@@ -65,5 +74,12 @@ export function initDrawing(player, state) {
         toggle: () => setActive(!isActive()),
         close: () => setActive(false),
         undo,
+        store,
+        onLaser: (listener) => laserListeners.push(listener),
+        showLaser: ({ slide, point }) => {
+            if (slide === state.current()) {
+                gestures.showLaser(point);
+            }
+        },
     };
 }
