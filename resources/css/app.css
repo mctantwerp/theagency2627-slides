@@ -4,6 +4,8 @@
 @import './slides/layouts.css';
 @import './catalog/shell.css';
 @import './catalog/decks.css';
+@import './player/player.css';
+@import './player/overview.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

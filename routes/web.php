@@ -18,6 +18,7 @@ Route::get('onderwerpen/{topic}', [TopicsController::class, 'show'])
     ->name('topics.show')
     ->can('view', 'topic');
 
-Route::get('decks/{deck}', [DecksController::class, 'show'])
+Route::get('decks/{deck}/{number?}', [DecksController::class, 'show'])
     ->name('decks.show')
+    ->whereNumber('number')
     ->can('view', 'deck');

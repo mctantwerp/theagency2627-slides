@@ -28,6 +28,7 @@ De site draait op https://theagency2627-slides.test, het beheer op `/admin`.
 
 ```bash
 composer test
+npm test
 composer analyse
 composer format
 ```

@@ -1,0 +1,96 @@
+@layer components {
+    .player {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        background: #111;
+        color: #eee;
+    }
+
+    .player-stage {
+        container-type: size;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .player-slide {
+        display: none;
+        width: min(100cqw, 100cqh * 16 / 9);
+    }
+
+    .player-slide.is-active {
+        display: block;
+    }
+
+    .player-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+        transition: opacity 200ms ease;
+    }
+
+    .player.is-idle .player-toolbar {
+        opacity: 0.15;
+    }
+
+    .player-toolbar:hover,
+    .player-toolbar:focus-within {
+        opacity: 1 !important;
+    }
+
+    .player-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .player-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    .player-button:hover {
+        background: #2a2a2a;
+    }
+
+    .player-counter {
+        min-width: 4.5rem;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+    }
+
+    .player-progress {
+        height: 0.25rem;
+        background: #2a2a2a;
+    }
+
+    .player-progress > div {
+        height: 100%;
+        background: var(--accent);
+        transition: width 150ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .player-toolbar,
+        .player-progress > div {
+            transition: none;
+        }
+    }
+}
