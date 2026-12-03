@@ -1,0 +1,86 @@
+@layer components {
+    .search-input {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0 0.75rem;
+        border: 1px solid rgb(127 127 127 / 0.4);
+        border-radius: 0.5rem;
+        background: transparent;
+        font-size: 1rem;
+    }
+
+    .search-button {
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 0.5rem;
+        background: rgb(127 127 127 / 0.15);
+        cursor: pointer;
+    }
+
+    .search-dialog {
+        width: min(42rem, calc(100vw - 2rem));
+        max-height: min(36rem, 80dvh);
+        margin: 10dvh auto auto;
+        padding: 1rem;
+        border: 1px solid rgb(127 127 127 / 0.3);
+        border-radius: 0.75rem;
+        background: #fff;
+        color: #000;
+    }
+
+    .search-dialog[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .search-dialog::backdrop {
+        background: rgb(0 0 0 / 0.5);
+    }
+
+    .dark .search-dialog {
+        background: #171717;
+        color: #eee;
+    }
+
+    .search-output {
+        overflow-y: auto;
+        min-height: 4rem;
+    }
+
+    .search-heading {
+        margin: 1rem 0 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+
+    .search-result {
+        display: block;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.5rem;
+    }
+
+    .search-result:hover,
+    .search-result:focus-visible {
+        background: rgb(127 127 127 / 0.15);
+    }
+
+    .search-title {
+        display: block;
+        font-weight: 500;
+    }
+
+    .search-meta,
+    .search-snippet {
+        display: block;
+        font-size: 0.85rem;
+        color: #8a8a8a;
+    }
+
+    .search-empty {
+        margin-top: 1rem;
+        color: #8a8a8a;
+    }
+}

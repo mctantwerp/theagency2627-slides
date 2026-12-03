@@ -3,6 +3,7 @@
 use App\Http\Controllers\CoursesController;
 use App\Http\Controllers\DeckPresentersController;
 use App\Http\Controllers\DecksController;
+use App\Http\Controllers\SearchResultsController;
 use App\Http\Controllers\TopicsController;
 use App\Models\Deck;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [DecksController::class, 'index'])
     ->name('home')
     ->can('viewAny', Deck::class);
+
+Route::get('zoeken', [SearchResultsController::class, 'index'])
+    ->name('search.index');
 
 Route::get('vakken/{course}', [CoursesController::class, 'show'])
     ->name('courses.show')

@@ -7,6 +7,11 @@
         </button>
     </div>
 
+    <form action="{{ route('search.index') }}" class="mt-6" role="search">
+        <label for="search-sidebar" class="sr-only">Zoeken</label>
+        <input id="search-sidebar" type="search" name="q" maxlength="100" class="search-input" placeholder="Zoeken  (⌘K)" aria-keyshortcuts="Meta+K Control+K">
+    </form>
+
     <nav class="mt-8" aria-label="Vakken">
         <h2 class="catalog-nav-heading">Vakken</h2>
         <ul>

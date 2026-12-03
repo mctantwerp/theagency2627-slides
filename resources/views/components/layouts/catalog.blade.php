@@ -11,5 +11,7 @@
         <main class="catalog-main" data-view="large">
             {{ $slot }}
         </main>
+
+        <x-search-dialog />
     </div>
 </x-layouts.app>

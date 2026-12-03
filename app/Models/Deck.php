@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Searchable;
 use Database\Factories\DeckFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -29,6 +30,7 @@ class Deck extends Model implements HasMedia
     use HasFactory;
 
     use InteractsWithMedia;
+    use Searchable;
 
     /** @var array<string, int> */
     protected $attributes = [
@@ -115,6 +117,28 @@ class Deck extends Model implements HasMedia
     protected function taggedWith(Builder $query, Topic $topic): void
     {
         $query->whereRelation('topics', 'topics.id', $topic->id);
+    }
+
+    /**
+     * Every word has to appear in the deck itself or in one of its topics.
+     *
+     * @param  Builder<Deck>  $query
+     * @param  list<string>  $words
+     */
+    #[Scope]
+    protected function matching(Builder $query, array $words): void
+    {
+        foreach ($words as $word) {
+            $query->where(function (Builder $either) use ($word): void {
+                /** @var Builder<Deck> $either */
+                $this->orWhereContains($either, ['title', 'intro', 'label'], $word);
+
+                $either->orWhereHas('topics', function (Builder $topics) use ($word): void {
+                    /** @var Builder<Topic> $topics */
+                    $topics->matching([$word]);
+                });
+            });
+        }
     }
 
     /** @return Attribute<string, never> */
