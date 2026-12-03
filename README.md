@@ -24,6 +24,22 @@ herd link theagency2627-slides --secure
 
 De site draait op https://theagency2627-slides.test, het beheer op `/admin`.
 
+## Decks maken via Claude (MCP)
+
+Op de machine waar de site draait, zonder token:
+
+```bash
+claude mcp add slides -- php /volledig/pad/naar/artisan mcp:start slides
+```
+
+Op afstand: maak in het beheer onder **MCP-tokens** een token en voeg de server toe:
+
+```bash
+claude mcp add --transport http slides https://jouw-domein/mcp --header "Authorization: Bearer TOKEN"
+```
+
+Clients die OAuth vereisen (zoals connectors op claude.ai) worden nog niet ondersteund.
+
 ## Controles
 
 ```bash

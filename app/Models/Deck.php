@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -157,6 +158,37 @@ class Deck extends Model implements HasMedia
             'version_minor' => 0,
             'version_patch' => 0,
         ]);
+    }
+
+    /**
+     * Slide numbers count from 1 in display order, whatever the stored positions are.
+     */
+    public function slideNumber(int $number): ?Slide
+    {
+        if ($number < 1) {
+            return null;
+        }
+
+        return $this->slides()->skip($number - 1)->first();
+    }
+
+    public function placeSlide(Slide $slide, int $number): void
+    {
+        $others = $this->slides()->whereKeyNot($slide->id)->get();
+
+        $others->splice(max($number - 1, 0), 0, [$slide]);
+
+        $this->numberSlides($others);
+    }
+
+    /** @param Collection<int, Slide>|null $slides */
+    public function numberSlides(?Collection $slides = null): void
+    {
+        $slides ??= $this->slides()->get();
+
+        foreach ($slides->values() as $index => $slide) {
+            $slide->update(['position' => $index + 1]);
+        }
     }
 
     private function formatVersion(): string
