@@ -13,7 +13,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Vul `ADMIN_EMAIL` en `ADMIN_PASSWORD` in `.env` in, en dan:
+Vul `ADMIN_EMAIL`, `ADMIN_PASSWORD` en `NODE_BINARY` (uitvoer van `which node`, nodig voor syntax highlighting) in `.env` in, en dan:
 
 ```bash
 php artisan migrate --seed

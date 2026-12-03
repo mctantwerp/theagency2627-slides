@@ -12,7 +12,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
+/** @property Carbon|null $published_at */
 #[Fillable(['course_id', 'title', 'slug', 'label', 'intro', 'version_major', 'version_minor', 'version_patch', 'published_at'])]
 class Deck extends Model
 {
@@ -60,6 +62,11 @@ class Deck extends Model
     protected function version(): Attribute
     {
         return Attribute::get($this->formatVersion(...));
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->published_at?->lte(now()) ?? false;
     }
 
     private function formatVersion(): string

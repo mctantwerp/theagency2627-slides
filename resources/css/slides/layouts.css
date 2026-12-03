@@ -1,0 +1,184 @@
+@layer components {
+    .layout-title > .slide-content {
+        justify-content: center;
+    }
+
+    .layout-title .slide-title,
+    .layout-closing .slide-title {
+        font-size: 7.6cqw;
+        line-height: 1.05;
+        max-width: 66cqw;
+    }
+
+    .layout-title .slide-body,
+    .layout-closing .slide-body {
+        max-width: 66cqw;
+        font-size: 2.1cqw;
+        color: #555;
+    }
+
+    .slide-label {
+        margin-bottom: 1.4cqw;
+        font-family: var(--font-mono);
+        font-size: 1.3cqw;
+        letter-spacing: 0.2em;
+        color: #8a8a8a;
+    }
+
+    .layout-statement > .slide-content,
+    .layout-section > .slide-content,
+    .layout-closing > .slide-content {
+        justify-content: center;
+    }
+
+    .layout-statement .slide-title {
+        max-width: 78cqw;
+        font-size: 5.6cqw;
+    }
+
+    .layout-statement .slide-body {
+        max-width: 66cqw;
+        font-size: 2cqw;
+        color: #555;
+    }
+
+    .layout-section {
+        background: var(--accent);
+    }
+
+    .layout-section .slide-marker {
+        background: #000;
+    }
+
+    .layout-section .slide-header,
+    .layout-section .slide-footer,
+    .layout-section .slide-page {
+        color: #000;
+    }
+
+    .layout-section .slide-dot {
+        color: #000;
+    }
+
+    .slide-section-number {
+        margin-bottom: 1cqw;
+        font-family: var(--font-display);
+        font-size: 3cqw;
+    }
+
+    .layout-section .slide-title {
+        font-size: 6.2cqw;
+    }
+
+    .layout-closing {
+        background: #000;
+        color: #fff;
+    }
+
+    .layout-closing .slide-watermark {
+        color: rgb(255 255 255 / 0.05);
+    }
+
+    .layout-closing .slide-body {
+        color: #ccc;
+    }
+
+    .layout-closing .slide-page {
+        color: #ddd;
+    }
+
+    .layout-agenda .slide-body ol {
+        padding: 0;
+        list-style: none;
+        counter-reset: agenda;
+    }
+
+    .layout-agenda .slide-body ol > li {
+        position: relative;
+        margin: 0;
+        padding: 1cqw 0 1cqw 5cqw;
+        border-bottom: 0.1cqw solid #e5e5e5;
+        white-space: pre-line;
+        counter-increment: agenda;
+    }
+
+    .layout-agenda .slide-body ol > li::first-line {
+        font-weight: 600;
+        color: #000;
+    }
+
+    .layout-agenda .slide-body ol > li {
+        font-size: 1.5cqw;
+        color: #666;
+    }
+
+    .layout-agenda .slide-body ol > li::before {
+        content: counter(agenda, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        font-family: var(--font-display);
+        font-size: 2.4cqw;
+        color: #999;
+    }
+
+    .layout-columns .slide-body,
+    .layout-cards .slide-body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 2cqw;
+    }
+
+    .layout-columns .slide-body > *,
+    .layout-cards .slide-body > * {
+        width: 100%;
+        margin: 0;
+    }
+
+    .layout-columns .slide-body > .slide-column {
+        flex: 1 1 0;
+        width: auto;
+        font-size: 1.55cqw;
+    }
+
+    .slide-column > h3 {
+        padding-bottom: 0.8cqw;
+        border-bottom: 0.2cqw solid var(--accent);
+    }
+
+    .layout-cards .slide-body {
+        counter-reset: card;
+        gap: 1.4cqw;
+    }
+
+    .layout-cards .slide-body > .slide-card {
+        flex: 1 1 40%;
+        width: auto;
+        padding: 1.6cqw 2cqw;
+        background: var(--color-kdg-ice);
+        font-size: 1.5cqw;
+        counter-increment: card;
+    }
+
+    .layout-cards .slide-body:has(> .slide-card:nth-child(3):last-child) > .slide-card {
+        flex-basis: 25%;
+    }
+
+    .slide-card::before {
+        content: counter(card, decimal-leading-zero);
+        display: block;
+        font-family: var(--font-display);
+        font-size: 2.2cqw;
+    }
+
+    .layout-media .slide-body {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        align-items: start;
+        gap: 3cqw;
+    }
+
+    .layout-media .slide-body > * {
+        margin: 0;
+    }
+}

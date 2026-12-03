@@ -1,0 +1,99 @@
+/* Slides scale with their own width: 1cqw is one percent of the slide. */
+@layer components {
+    .slide-frame {
+        container-type: inline-size;
+        width: 100%;
+    }
+
+    .slide {
+        --accent: var(--color-kdg-violet);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        padding: 3.8cqw 6.25cqw 3cqw;
+        background: #fff;
+        color: #000;
+        font-size: 1.7cqw;
+        line-height: 1.45;
+    }
+
+    .slide-watermark {
+        position: absolute;
+        top: -8cqw;
+        left: -4cqw;
+        font-family: var(--font-display);
+        font-size: 62cqw;
+        line-height: 1;
+        white-space: nowrap;
+        color: rgb(0 0 0 / 0.045);
+        transform: rotate(-18deg);
+        pointer-events: none;
+    }
+
+    .slide-header,
+    .slide-content,
+    .slide-footer {
+        position: relative;
+    }
+
+    .slide-header {
+        display: flex;
+        align-items: center;
+        gap: 0.8cqw;
+        font-family: var(--font-mono);
+        font-size: 1.1cqw;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #6b6b6b;
+    }
+
+    .slide-marker {
+        width: 0.75cqw;
+        height: 0.75cqw;
+        background: var(--accent);
+    }
+
+    .slide-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+        padding-top: 3.2cqw;
+    }
+
+    .slide-title {
+        font-family: var(--font-display);
+        font-size: 4.4cqw;
+        font-weight: 400;
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    .slide-dot {
+        color: var(--accent);
+    }
+
+    .slide-body {
+        margin-top: 2cqw;
+    }
+
+    .slide-footer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        font-size: 1.1cqw;
+        color: #8a8a8a;
+    }
+
+    .slide-logo {
+        width: 6cqw;
+    }
+
+    .slide-page {
+        margin-left: 1.4cqw;
+        font-family: var(--font-mono);
+        color: #333;
+    }
+}

@@ -8,7 +8,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-sans text-black antialiased">
+<body class="bg-neutral-100 font-sans text-black antialiased">
     {{ $slot }}
 </body>
 </html>

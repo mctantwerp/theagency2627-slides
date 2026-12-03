@@ -1,0 +1,105 @@
+@layer components {
+    .slide-body > * + *,
+    .slide-column > * + *,
+    .slide-card > * + *,
+    .slide-callout > * + * {
+        margin-top: 1cqw;
+    }
+
+    .slide-body ul {
+        list-style: none;
+    }
+
+    .slide-body ul > li {
+        position: relative;
+        padding-left: 1.7cqw;
+    }
+
+    .slide-body ul > li::before {
+        content: '';
+        position: absolute;
+        top: 0.55em;
+        left: 0;
+        width: 0.55cqw;
+        height: 0.55cqw;
+        background: var(--accent);
+    }
+
+    .slide-body ol {
+        list-style: decimal;
+        padding-left: 2.2cqw;
+    }
+
+    .slide-body li + li {
+        margin-top: 0.6cqw;
+    }
+
+    .slide-body h3 {
+        font-weight: 600;
+    }
+
+    .slide-body a {
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+    }
+
+    .slide-body :not(pre) > code {
+        padding: 0.1em 0.35em;
+        background: rgb(0 0 0 / 0.06);
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+    }
+
+    .slide-body pre {
+        overflow: hidden;
+        padding: 1.8cqw 2cqw;
+        border: 0.1cqw solid #e5e5e5;
+        border-left: 0.4cqw solid var(--accent);
+        font-family: var(--font-mono);
+        font-size: 1.45cqw;
+        line-height: 1.6;
+    }
+
+    .slide-body pre code {
+        font-family: inherit;
+    }
+
+    .slide-body table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .slide-body th,
+    .slide-body td {
+        padding: 0.7cqw 1cqw;
+        border-bottom: 0.1cqw solid #ddd;
+        text-align: left;
+    }
+
+    .slide-body th {
+        border-bottom: 0.2cqw solid var(--accent);
+        font-weight: 600;
+    }
+
+    .slide-body img {
+        max-width: 100%;
+        max-height: 30cqw;
+    }
+
+    .slide-callout {
+        padding: 1.8cqw 2.2cqw;
+        border-left: 0.4cqw solid var(--accent);
+        background: color-mix(in srgb, var(--accent) 14%, white);
+    }
+
+    .slide-embed {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+    }
+
+    .slide-embed iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
