@@ -17,11 +17,13 @@ export function initKeyboard(state, actions) {
         D: actions.toggleDrawing,
         s: actions.present,
         S: actions.present,
+        '?': actions.help,
         Escape: actions.escape,
     };
 
     document.addEventListener('keydown', (event) => {
-        if (event.target.closest('input, textarea, select')) {
+        // An open dialog handles its own keys.
+        if (event.target.closest('input, textarea, select, dialog')) {
             return;
         }
 

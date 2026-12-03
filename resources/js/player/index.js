@@ -1,5 +1,6 @@
 import { initDrawing } from './drawing/index';
 import { initFullscreen } from './fullscreen';
+import { initHelp } from './help';
 import { initIdle } from './idle';
 import { initKeyboard } from './keyboard';
 import { initOverview } from './overview';
@@ -27,8 +28,10 @@ export function initPlayer() {
     const escape = () => (overview.isOpen() ? overview.close() : drawing.close());
     const isPresenter = player.hasAttribute('data-presenter');
     const present = () => openPresenter(player, state);
+    const help = initHelp(player);
     const buttons = {
         present,
+        help,
         draw: drawing.toggle,
         previous: state.previous,
         next: state.next,
@@ -45,6 +48,7 @@ export function initPlayer() {
         isOverviewOpen: overview.isOpen,
         toggleFullscreen,
         present,
+        help,
     });
 
     if (isPresenter) {
@@ -54,15 +58,14 @@ export function initPlayer() {
         initIdle(player);
     }
 
-    // Only present for the admin: visitors never follow another tab.
-    if (player.hasAttribute('data-sync') && 'BroadcastChannel' in window) {
+    if ('BroadcastChannel' in window) {
         const channel = new BroadcastChannel(`slides:${player.dataset.slug}`);
-        const sync = initSync(channel, { state, store: drawing.store, showLaser: drawing.showLaser });
+        const sync = initSync(channel, { state, store: drawing.store, showLaser: drawing.showLaser, isPresenter });
 
         drawing.onLaser(sync.sendLaser);
     }
 
-    player.querySelectorAll('.player-toolbar [data-action]').forEach((button) => {
+    player.querySelectorAll('.player-bar [data-action]').forEach((button) => {
         button.addEventListener('click', () => buttons[button.dataset.action]());
     });
 }

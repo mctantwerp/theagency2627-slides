@@ -1,5 +1,6 @@
-// Keeps the windows of one deck in step through a BroadcastChannel.
-export function initSync(channel, { state, store, showLaser }) {
+// Keeps a presenter window in step with the other windows of its deck.
+// Two ordinary tabs never move each other.
+export function initSync(channel, { state, store, showLaser, isPresenter }) {
     let isApplying = false;
 
     // Applying a remote change must not send it back, or fast input would bounce.
@@ -9,14 +10,16 @@ export function initSync(channel, { state, store, showLaser }) {
         isApplying = false;
     };
 
+    const post = (message) => channel.postMessage({ ...message, fromPresenter: isPresenter });
+
     const send = (message) => {
         if (!isApplying) {
-            channel.postMessage(message);
+            post(message);
         }
     };
 
     const receivers = {
-        hello: () => channel.postMessage({ type: 'state', number: state.current(), drawings: store.drawings() }),
+        hello: () => post({ type: 'state', number: state.current(), drawings: store.drawings() }),
         state: ({ number, drawings }) =>
             apply(() => {
                 drawings.forEach(([slide, shapes]) => store.commit(slide, shapes));
@@ -27,11 +30,15 @@ export function initSync(channel, { state, store, showLaser }) {
         laser: ({ laser }) => showLaser(laser),
     };
 
-    channel.onmessage = ({ data }) => receivers[data.type]?.(data);
+    channel.onmessage = ({ data }) => {
+        if (isPresenter || data.fromPresenter) {
+            receivers[data.type]?.(data);
+        }
+    };
 
     state.subscribe((number) => send({ type: 'slide', number }));
     store.subscribe((slide) => send({ type: 'drawing', slide, shapes: store.shapes(slide) }));
-    channel.postMessage({ type: 'hello' });
+    post({ type: 'hello' });
 
     return { sendLaser: (laser) => send({ type: 'laser', laser }) };
 }

@@ -13,13 +13,10 @@ class DeckPolicy
         return true;
     }
 
-    public function present(?User $user, Deck $deck): Response
+    /** Speaker notes are private to the teacher. */
+    public function viewNotes(?User $user, Deck $deck): bool
     {
-        if ($user?->isAdmin()) {
-            return Response::allow();
-        }
-
-        return Response::denyAsNotFound();
+        return $user?->isAdmin() ?? false;
     }
 
     public function view(?User $user, Deck $deck): Response

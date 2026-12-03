@@ -34,11 +34,11 @@ function createBus() {
     };
 }
 
-function createWindow(bus, number = 1) {
+function createWindow(bus, number = 1, isPresenter = false) {
     const state = createSlideState(10, number);
     const store = createDrawingStore();
     const lasers = [];
-    const sync = initSync(bus.channel(), { state, store, showLaser: (laser) => lasers.push(laser) });
+    const sync = initSync(bus.channel(), { state, store, isPresenter, showLaser: (laser) => lasers.push(laser) });
 
     return { state, store, sync, lasers };
 }
@@ -48,7 +48,7 @@ const line = { type: 'line', from: { x: 0, y: 0 }, to: { x: 9, y: 9 } };
 test('moves the other window along', () => {
     const bus = createBus();
     const audience = createWindow(bus);
-    const presenter = createWindow(bus);
+    const presenter = createWindow(bus, 1, true);
     bus.flush();
 
     presenter.state.go(4);
@@ -63,7 +63,7 @@ test('moves the other window along', () => {
 test('does not bounce back when pressing faster than messages arrive', () => {
     const bus = createBus();
     const audience = createWindow(bus);
-    const presenter = createWindow(bus);
+    const presenter = createWindow(bus, 1, true);
     bus.flush();
 
     presenter.state.next();
@@ -78,7 +78,7 @@ test('does not bounce back when pressing faster than messages arrive', () => {
 test('shares drawings both ways without echoing them', () => {
     const bus = createBus();
     const audience = createWindow(bus);
-    const presenter = createWindow(bus);
+    const presenter = createWindow(bus, 1, true);
     bus.flush();
 
     presenter.store.commit(2, [line]);
@@ -96,7 +96,7 @@ test('brings a window that joins later up to date', () => {
     audience.store.commit(6, [line]);
     bus.flush();
 
-    const presenter = createWindow(bus);
+    const presenter = createWindow(bus, 1, true);
     bus.flush();
 
     assert.equal(presenter.state.current(), 6);
@@ -106,10 +106,25 @@ test('brings a window that joins later up to date', () => {
 test('passes the laser pointer on', () => {
     const bus = createBus();
     const audience = createWindow(bus);
-    const presenter = createWindow(bus);
+    const presenter = createWindow(bus, 1, true);
 
     presenter.sync.sendLaser({ slide: 1, point: { x: 5, y: 5 } });
     bus.flush();
 
     assert.deepEqual(audience.lasers, [{ slide: 1, point: { x: 5, y: 5 } }]);
+});
+
+test('leaves two ordinary tabs of the same deck alone', () => {
+    const bus = createBus();
+    const first = createWindow(bus, 6);
+    const second = createWindow(bus, 2);
+    bus.flush();
+    assert.equal(second.state.current(), 2);
+
+    first.state.next();
+    first.store.commit(7, [line]);
+    bus.flush();
+
+    assert.equal(second.state.current(), 2);
+    assert.deepEqual(second.store.shapes(7), []);
 });

@@ -15,7 +15,7 @@ export function initSlides(player, state) {
             slide.classList.toggle('is-active', isActive);
         });
 
-        counter.textContent = `${number} / ${state.total}`;
+        counter.textContent = `${pad(number)} / ${pad(state.total)}`;
         progress.style.width = `${(number / state.total) * 100}%`;
     };
 
@@ -32,4 +32,8 @@ function stopEmbeds(slide) {
     slide.querySelectorAll('iframe').forEach((frame) => {
         frame.src = frame.getAttribute('src');
     });
+}
+
+function pad(number) {
+    return String(number).padStart(2, '0');
 }

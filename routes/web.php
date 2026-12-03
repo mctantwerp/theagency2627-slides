@@ -34,4 +34,4 @@ Route::get('decks/{deck}/{number?}', [DecksController::class, 'show'])
 Route::get('decks/{deck}/presenter/{number?}', [DeckPresentersController::class, 'show'])
     ->name('decks.presenter')
     ->whereNumber('number')
-    ->can('present', 'deck');
+    ->can('view', 'deck');

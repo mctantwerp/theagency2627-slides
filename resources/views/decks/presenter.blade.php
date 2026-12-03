@@ -18,9 +18,14 @@
 
             <p class="presenter-label">Notities</p>
             <div class="presenter-notes">
-                @foreach($deck->slides as $slide)
-                    <div data-note="{{ $loop->iteration }}" @if($loop->iteration !== $number) hidden @endif>{{ $slide->notes ?: 'Geen notities.' }}</div>
-                @endforeach
+                @can('viewNotes', $deck)
+                    @foreach($deck->slides as $slide)
+                        <div data-note="{{ $loop->iteration }}" @if($loop->iteration !== $number) hidden @endif>{{ $slide->notes ?: 'Geen notities.' }}</div>
+                    @endforeach
+                @else
+                    <p>Notities zijn alleen zichtbaar voor de lesgever.</p>
+                    <a href="{{ route('filament.admin.auth.login') }}" class="underline">Inloggen</a>
+                @endcan
             </div>
         </aside>
     </x-player.frame>
