@@ -61,6 +61,11 @@ class LayoutGuide
                 'body' => 'Een codeblok met taal, hoogstens 12 regels van hoogstens 70 tekens. Eventueel één zin erbij.',
                 'example' => "```php\nRoute::view('/', 'home')->name('home');\n```",
             ],
+            'page' => [
+                'purpose' => 'Een geïmporteerde pagina, schermvullend. Gebruik dit niet voor nieuwe slides.',
+                'body' => 'Precies één afbeelding en niets anders.',
+                'example' => '![Pagina](media:schema.png)',
+            ],
             'closing' => [
                 'purpose' => 'De laatste slide.',
                 'body' => 'Eén of twee korte zinnen, mag leeg.',

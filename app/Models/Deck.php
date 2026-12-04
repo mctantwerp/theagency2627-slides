@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -229,6 +230,20 @@ class Deck extends Model implements HasMedia
         foreach ($slides->values() as $index => $slide) {
             $slide->update(['position' => $index + 1]);
         }
+    }
+
+    public static function freeSlug(string $title): string
+    {
+        $base = Str::slug($title) ?: 'deck';
+        $slug = $base;
+        $suffix = 1;
+
+        while (Deck::where('slug', $slug)->exists()) {
+            $suffix++;
+            $slug = "{$base}-{$suffix}";
+        }
+
+        return $slug;
     }
 
     private function formatVersion(): string

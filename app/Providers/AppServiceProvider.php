@@ -26,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Livewire stops temporary uploads at 12 MB, too small for a presentation.
+        config()->set('livewire.temporary_file_upload.rules', ['required', 'file', 'max:51200']);
+
         Gate::define('manageSlides', fn (User $user): bool => $user->isAdmin());
 
         // A whole class often shares one address, so the anonymous limit cannot be tight.

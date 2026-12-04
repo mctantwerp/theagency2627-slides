@@ -79,13 +79,13 @@ it('removes slides and topic links together with a deck', function () {
     $this->assertDatabaseCount('topics', 1);
 });
 
-it('seeds the ten layouts once', function () {
+it('seeds the layouts once', function () {
     $this->seed(LayoutSeeder::class);
     $this->seed(LayoutSeeder::class);
 
     expect(Layout::orderBy('id')->pluck('key')->all())->toBe([
         'title', 'agenda', 'statement', 'columns', 'callout',
-        'section', 'cards', 'media', 'code', 'closing',
+        'section', 'cards', 'media', 'code', 'closing', 'page',
     ]);
 });
 
