@@ -51,6 +51,8 @@ class PdfReader
         $result = Process::timeout(600)->run([
             (new GhostscriptBinary)->path(),
             '-dSAFER', '-dBATCH', '-dNOPAUSE', '-q',
+            // Ghostscript 10.00 garbles embedded fonts with its new PDF reader. Later versions only warn about this flag.
+            '-dNEWPDF=false',
             '-dLastPage='.($this->maxPages + 1),
             ...$options,
             $pdf,
