@@ -101,6 +101,33 @@ class Deck extends Model implements HasMedia
     }
 
     /**
+     * Not yet visible to students.
+     *
+     * @param  Builder<Deck>  $query
+     */
+    #[Scope]
+    protected function draft(Builder $query): void
+    {
+        $query->where(function (Builder $either): void {
+            $either->whereNull('published_at')->orWhere('published_at', '>', now());
+        });
+    }
+
+    /**
+     * Drafts, and decks that have nothing to show.
+     *
+     * @param  Builder<Deck>  $query
+     */
+    #[Scope]
+    protected function needingAttention(Builder $query): void
+    {
+        $query->where(function (Builder $either): void {
+            /** @var Builder<Deck> $either */
+            $either->draft()->orWhereDoesntHave('slides');
+        });
+    }
+
+    /**
      * Everything a deck card needs.
      *
      * @param  Builder<Deck>  $query
