@@ -5,6 +5,8 @@ use App\Models\User;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\Testing\TestAction;
+use Filament\Notifications\Livewire\Notifications;
+use Filament\Notifications\NotificationMailbox;
 
 use function Pest\Livewire\livewire;
 
@@ -50,6 +52,21 @@ it('creates and revokes tokens in the admin', function () {
     livewire(ManageApiTokens::class)->callAction(TestAction::make(DeleteAction::class)->table($token));
 
     expect($this->admin->tokens()->count())->toBe(0);
+});
+
+it('shows the complete install command for a new token, based on the app url', function () {
+    config()->set('app.url', 'https://lessen.example.com/');
+    $this->actingAs($this->admin);
+
+    livewire(ManageApiTokens::class)->callAction(CreateAction::class, ['name' => 'Claude']);
+
+    app(NotificationMailbox::class)->flush();
+    $notifications = new Notifications;
+    $notifications->mount();
+    $notifications->pullNotifications();
+
+    expect($notifications->notifications->sole()->getBody())->toContain('claude mcp add --transport http mct-lessen https://lessen.example.com/mcp --header &quot;Authorization: Bearer ')
+        ->toContain('--scope user');
 });
 
 it('does not list tokens of other users', function () {
