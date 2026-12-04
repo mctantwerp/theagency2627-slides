@@ -42,12 +42,6 @@ Zonder token is dezelfde server publiek leesbaar (alleen gepubliceerde decks, zo
 
 Schrijven kan alleen met een token. Clients die daarvoor OAuth vereisen (zoals connectors op claude.ai) worden nog niet ondersteund.
 
-## PDF importeren
-
-Bij Decks in het beheer maakt **PDF importeren** van elke PDF een deck met één slide per pagina. Dit vraagt Ghostscript (`brew install ghostscript` of `apt install ghostscript`) en een draaiende queue worker. PowerPoint bewaar je eerst als PDF.
-
-Voor grote bestanden moeten `upload_max_filesize` en `post_max_size` van PHP minstens 50 MB zijn (in Herd: Settings, PHP, Max upload size).
-
 ## Exporteren
 
 In het beheer exporteer je een deck naar PDF of PPTX, of alles als zip. De export gebruikt de gebouwde stijlen en een eigen headless Chrome. `npm run build` zorgt voor allebei.

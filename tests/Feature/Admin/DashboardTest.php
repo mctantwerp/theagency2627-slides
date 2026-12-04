@@ -20,7 +20,6 @@ it('shows the dashboard with its quick actions', function () {
 
     livewire(Dashboard::class)
         ->assertActionExists('createDeck')
-        ->assertActionExists('importPdf')
         ->assertActionExists('viewSite');
 });
 

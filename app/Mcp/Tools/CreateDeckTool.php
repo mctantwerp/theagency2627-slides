@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Deck;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
+use Illuminate\Support\Str;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
@@ -37,7 +38,7 @@ class CreateDeckTool extends Tool
         $deck = Deck::create([
             'course_id' => Course::where('slug', $data['course'])->sole()->id,
             'title' => $data['title'],
-            'slug' => Deck::freeSlug($data['title']),
+            'slug' => $this->freeSlug($data['title']),
             'label' => $data['label'] ?? null,
             'intro' => $data['intro'] ?? null,
         ]);
@@ -45,6 +46,20 @@ class CreateDeckTool extends Tool
         $this->syncTopics($deck, $data['topics'] ?? []);
 
         return Response::json($this->summary($deck));
+    }
+
+    private function freeSlug(string $title): string
+    {
+        $base = Str::slug($title) ?: 'deck';
+        $slug = $base;
+        $suffix = 1;
+
+        while (Deck::where('slug', $slug)->exists()) {
+            $suffix++;
+            $slug = "{$base}-{$suffix}";
+        }
+
+        return $slug;
     }
 
     /** @return array<string, Type> */

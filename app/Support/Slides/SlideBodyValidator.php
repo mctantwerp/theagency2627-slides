@@ -184,12 +184,6 @@ class SlideBodyValidator
             }
         }
 
-        if ($layout === 'page') {
-            if (count(array_filter($nodes, fn (Node $node): bool => $node instanceof Image)) !== 1) {
-                return ['De layout "page" heeft precies één afbeelding nodig.'];
-            }
-        }
-
         if ($layout === 'media') {
             if ($count('embed') === 0 && ! $contains(fn (Node $node): bool => $node instanceof Image)) {
                 return ['De layout "media" heeft een embed of afbeelding nodig.'];

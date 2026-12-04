@@ -20,7 +20,6 @@ class LayoutSeeder extends Seeder
             'media' => 'Media',
             'code' => 'Code',
             'closing' => 'Afsluiter',
-            'page' => 'Pagina (import)',
         ];
 
         foreach ($layouts as $key => $name) {

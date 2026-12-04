@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Decks\Pages;
 
-use App\Filament\Actions\ImportPdfAction;
 use App\Filament\Actions\QueueDeckExport;
 use App\Filament\Resources\Decks\DeckResource;
 use Filament\Actions\Action;
@@ -22,7 +21,6 @@ class ListDecks extends ListRecords
                 ->requiresConfirmation()
                 ->modalDescription('Van elk deck komen een PDF met notities en een PPTX in één zip. Dat kan enkele minuten duren.')
                 ->action(fn () => QueueDeckExport::start()),
-            ImportPdfAction::make(),
             CreateAction::make(),
         ];
     }

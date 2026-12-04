@@ -36,19 +36,7 @@ class Slide extends Component
             'logo' => $theme->logoUrl($isDarkBackground),
             'layout' => $layout,
             'title' => rtrim($this->slide->title, '.'),
-            'body' => $this->body($layout),
+            'body' => app(SlideMarkdown::class)->toHtml($this->slide->body, $this->deck),
         ]);
-    }
-
-    private function body(string $layout): string
-    {
-        $html = app(SlideMarkdown::class)->toHtml($this->slide->body, $this->deck);
-
-        if ($layout !== 'page') {
-            return $html;
-        }
-
-        // A page fills the whole screen, so the browser needs the larger picture.
-        return (string) preg_replace('/ sizes="[^"]*"/', ' sizes="100vw"', $html);
     }
 }

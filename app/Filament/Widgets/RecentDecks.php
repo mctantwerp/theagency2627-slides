@@ -27,6 +27,6 @@ class RecentDecks extends DeckTableWidget
                 $this->viewAction(),
             ])
             ->emptyStateHeading('Nog geen decks')
-            ->emptyStateDescription('Maak een nieuw deck of importeer een PDF.');
+            ->emptyStateDescription('Maak een nieuw deck om te beginnen.');
     }
 }
